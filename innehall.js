@@ -15,12 +15,12 @@ const INNEHALL = {
   soker: "Söker LIA och jobb.",
 
   // Tre verk som visas stort högst upp. Skriv titlarna precis som i "verk".
-  omslag: ["Tors hammare", "After Midnight", "Solglasögon i regn"],
+  omslag: ["Tors hammare", "Amara Odores", "After Midnight"],
 
   om: {
     foto: "",   // valfritt, t.ex. "bilder/jag.jpg"
     text: [
-      "Jag heter Bachir och utbildar mig till 3D-grafiker. Jag gör produkter, rekvisita och reklamfilm.",
+      "Jag heter Bachir och läser 3D-animation och visualisering på Högskolan Väst. Jag gör produkter, rekvisita och reklamfilm.",
       "Jag lyssnar på mgk och är ett fan av både Marvel och DC. Punken syns i neonljuset, nörden i runorna på Tors hammare.",
     ],
   },
@@ -34,8 +34,8 @@ const INNEHALL = {
     },
     {
       titel: "Jag får produkter att sälja",
-      text: "Jag bygger en stämning runt produkten, inte bara en modell av den.",
-      verk: "After Midnight",
+      text: "Åt parfymmärket Amara Odores byggde jag flaskan från grunden och gjorde filmerna inför lanseringen.",
+      verk: "Amara Odores",
     },
     {
       titel: "Jag lär mig snabbt",
@@ -52,7 +52,8 @@ const INNEHALL = {
 
   // Klistra in dina länkar mellan citattecknen. Tomma länkar visas inte.
   lankar: [
-    { namn: "LinkedIn", url: "" },
+    { namn: "LinkedIn", url: "https://www.linkedin.com/in/bachir-janine/" },
+    { namn: "ArtStation", url: "https://www.artstation.com/bachirjv" },
     { namn: "Instagram", url: "" },
   ],
 
@@ -70,6 +71,14 @@ const INNEHALL = {
                                                                          */
   verk: [
     {
+      titel: "Amara Odores",
+      fil: "filmer/amara-odores.mp4",
+      omslag: "bilder/amara-odores.jpg",
+      info: "Kunduppdrag, Blender, 2026",
+      text: "Lanseringsfilm för parfymen Midnight Oud. Jag byggde flaskan från grunden och gjorde material, ljus, animation och rendering.",
+      skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Rendering", "Blender"],
+    },
+    {
       titel: "Rullskridsko",
       fil: "filmer/rullskridsko.mp4",
       omslag: "bilder/rullskridsko.jpg",
@@ -77,6 +86,23 @@ const INNEHALL = {
       text: "Från CAD och skulptering till färdig modell. Skon är inspirerad av Adidas. Ett skolprojekt utan koppling till varumärket.",
       stor: true,
       skills: ["Modellering", "Texturering", "Animation"],
+    },
+    {
+      titel: "After Midnight",
+      fil: "filmer/after-midnight.mp4",
+      omslag: "bilder/after-midnight.jpg",
+      info: "Blender, 2026",
+      text: "Reklamfilm för ett påhittat kaffemärke.",
+      stor: true,
+      skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
+    },
+    {
+      titel: "Latitude Arktis",
+      fil: "filmer/latitude.mp4",
+      omslag: "bilder/latitude.jpg",
+      info: "Eget projekt, Blender, 2026",
+      text: "Reklamfilm för en dryck med is och granatäpple.",
+      skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Blender"],
     },
     {
       titel: "Tors hammare",
@@ -87,6 +113,14 @@ const INNEHALL = {
       skills: ["Modellering", "Texturering", "Animation"],
     },
     {
+      titel: "Hawas Ice",
+      fil: "filmer/hawas-ice.mp4",
+      omslag: "bilder/hawas-ice.jpg",
+      info: "Eget projekt, 2026",
+      text: "Produktfilm där parfymflaskan byggs upp av glittrande partiklar.",
+      skills: ["Modellering", "Ljussättning", "Animation"],
+    },
+    {
       titel: "Solglasögon i regn",
       fil: "filmer/solglasogon.mp4",
       omslag: "bilder/solglasogon.jpg",
@@ -95,13 +129,45 @@ const INNEHALL = {
       skills: ["Texturering", "Ljussättning", "Animation"],
     },
     {
-      titel: "After Midnight",
-      fil: "filmer/after-midnight.mp4",
-      omslag: "bilder/after-midnight.jpg",
-      info: "Blender, 2026",
-      text: "Reklamfilm för ett påhittat kaffemärke.",
+      titel: "The Flash",
+      fil: "filmer/flash.mp4",
+      omslag: "bilder/flash.jpg",
+      info: "Fan art, 2026",
+      text: "Emblemet laddas upp och tänds.",
       stor: true,
-      skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
+      skills: ["Modellering", "Ljussättning", "Animation"],
+    },
+    {
+      titel: "Kryptonit",
+      fil: "filmer/kryptonit.mp4",
+      omslag: "bilder/kryptonit.jpg",
+      info: "Fan art, 2026",
+      text: "En låda från Luthor Corp öppnas. Superman borde hålla sig borta.",
+      skills: ["Modellering", "Texturering", "Ljussättning", "Animation"],
+    },
+    {
+      titel: "Höstgungan",
+      fil: "filmer/hostgungan.mp4",
+      omslag: "bilder/hostgungan.jpg",
+      info: "Miljö, 2026",
+      text: "En gunga under höstträden i solnedgång.",
+      skills: ["Ljussättning", "Animation"],
+    },
+    {
+      titel: "Hörlurar",
+      fil: "filmer/horlurar.mp4",
+      omslag: "bilder/horlurar.jpg",
+      info: "Eget projekt, 2026",
+      text: "Produktfilm som visar hörlurarna i flera färger.",
+      skills: ["Modellering", "Texturering", "Animation"],
+    },
+    {
+      titel: "Ljussabel",
+      fil: "filmer/ljussabel.mp4",
+      omslag: "bilder/ljussabel.jpg",
+      info: "Fan art, 2026",
+      text: "Anakins ljussabel går från blått till rött.",
+      skills: ["Modellering", "Ljussättning", "Animation"],
     },
     {
       titel: "Holiday Coffee",
@@ -192,9 +258,12 @@ const INNEHALL = {
       grupp: "Program",
       lista: [
         { namn: "Blender", text: "" },
+        { namn: "Maya", text: "" },
+        { namn: "Unreal Engine", text: "" },
         { namn: "Substance 3D Painter", text: "" },
         { namn: "Substance 3D Designer", text: "" },
         { namn: "Substance 3D Stager", text: "" },
+        { namn: "Photoshop", text: "" },
         { namn: "After Effects", text: "" },
         { namn: "Premiere Pro", text: "" },
       ],
