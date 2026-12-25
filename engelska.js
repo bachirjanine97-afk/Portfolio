@@ -1,0 +1,86 @@
+/* =====================================================================
+   DEN ENGELSKA VERSIONEN AV SIDAN
+
+   - Här finns bara texterna. Bilder, filmer och ordning styrs från innehall.js.
+   - Saknas en översättning visas den svenska texten i stället.
+   - Under "verk" är det svenska titeln till vänster. Den ska stå precis
+     som i innehall.js.
+   ===================================================================== */
+
+const ENGELSKA = {
+
+  /* ---------- OM DIG ---------- */
+  titel: "3D artist",
+  beskrivning: "Portfolio of a 3D artist: products, props and commercials, from CAD to finished film.",
+  rubrik: "A 3D artist who takes an idea all the way, from CAD to finished film.",
+  soker: "Open to internships and jobs.",
+  om: [
+    "I'm Bachir, and I study Computer Graphics Design – Product Visualisation at Yrgo in Gothenburg, Sweden. I also hold a bachelor's degree from University West, where I studied 3D animation and visualization. My thesis explored how lighting affects the way people perceive the quality of a 3D image.",
+    "I make products, props and commercials. I like to spend my free time being creative and working in 3D. Mostly to develop my skills, but also because it's fun.",
+    "I listen to mgk and I'm a fan of both Marvel and DC. The punk shows in the neon light, the nerd in the runes on Thor's hammer.",
+  ],
+
+  // Samma ordning som "darfor" i innehall.js
+  darfor: [
+    { titel: "I know the whole pipeline", text: "CAD, sculpting, texturing, lighting and animation. You get one person who understands every step." },
+    { titel: "I make products sell", text: "For the perfume brand Amara Odores, I built the bottle from scratch and made the films for the launch." },
+    { titel: "I learn fast", text: "Everything on this site was made in 2026." },
+  ],
+
+  /* ---------- KONTAKT ---------- */
+  kontaktrubrik: "Need a 3D artist?",
+  kontakttext: "I'm looking for both internships and jobs. Get in touch!",
+
+  /* ---------- PORTFOLIO ---------- */
+  verk: {
+    "Amara Odores": { typ: "Client work", text: "Launch film for the perfume Midnight Oud. I built the bottle from scratch and did the materials, lighting, animation and rendering." },
+    "Rullskridsko": { titel: "Roller Skate", typ: "School project", text: "From CAD and sculpting to finished model. The shoe is inspired by Adidas. A school project with no connection to the brand." },
+    "After Midnight": { text: "Commercial for a fictional coffee brand.", breakdown: "The scene is built piece by piece, from an empty grid to the finished set." },
+    "Latitude Arktis": { typ: "Personal project", text: "Commercial for a drink with ice and pomegranate." },
+    "Tors hammare": { titel: "Thor's Hammer", typ: "School project, fan art", text: "The hammer Mjölnir in a storm of lightning and rain." },
+    "Hawas Ice": { typ: "Personal project", text: "Product film where the perfume bottle is built up from glittering particles." },
+    "Solglasögon i regn": { titel: "Sunglasses in the Rain", text: "Product film with water droplets on glass and metal." },
+    "The Flash": { text: "The emblem charges up and ignites." },
+    "Kryptonit": { titel: "Kryptonite", text: "A box from Luthor Corp opens. Superman should stay away." },
+    "Höstgungan": { titel: "The Autumn Swing", typ: "Environment", text: "A swing beneath autumn trees at sunset." },
+    "Hörlurar": { titel: "Headphones", typ: "Personal project", text: "Product film showing the headphones in several colours." },
+    "Ljussabel": { titel: "Lightsaber", text: "Anakin's lightsaber turns from blue to red." },
+    "Holiday Coffee": { text: "Product film for a holiday edition coffee tin." },
+    "Kastblad": { titel: "Throwing Blade", text: "A throwing blade slams into a stone surface." },
+    "Makrolupp": { titel: "Macro Loupe", text: "Exploded view of a macro loupe for a phone camera.", breakdown: "The film takes the loupe apart and shows how the parts fit together." },
+    "Spår": { titel: "Traces", typ: "School project", text: "Product image with glasses, case and packaging.", breakdown: "The materials up close: the case, the glasses and a helmet." },
+    "Borrmaskin": { titel: "Power Drill", typ: "School project", text: "A power drill modelled in CAD.", breakdown: "The drill from every angle, and the steps from CAD model to finished image." },
+  },
+
+  /* ---------- TESTER ---------- */
+  tester: {
+    "Ljustest": { titel: "Light Test", text: "An example. Drag to rotate the shape and move the light with the slider." },
+  },
+
+  /* ---------- SKILLS ---------- */
+  process: { rubrik: "From CAD to finished product", text: "How the roller skate was made, step by step." },
+
+  // Allt som är ord på knappar, rubriker, färdigheter och steg
+  ord: {
+    "Modellering": "Modelling", "CAD, polygoner och skulptering": "CAD, polygons and sculpting",
+    "Texturering": "Texturing", "Egna material med slitage och detaljer": "Custom materials with wear and detail",
+    "Ljussättning": "Lighting", "Stämning som passar produkten": "Mood that suits the product",
+    "Animation": "Animation", "Produktfilm, kamera och effekter": "Product films, camera and effects",
+    "Rendering": "Rendering", "Färdiga produktbilder": "Finished product images",
+    "Det här kan jag": "What I do", "Program": "Software",
+    "Polygoner": "Polygons", "Skulptering": "Sculpting", "Klar!": "Done!",
+
+    "Om mig": "About", "Tester": "Tests", "Kontakt": "Contact", "Kontakta mig": "Contact me",
+    "Se mina jobb": "See my work", "Vad jag kan": "What I do", "Vem jag är": "Who I am", "{n} projekt": "{n} projects",
+    "Utvalda projekt": "Selected projects", "Fler projekt": "More projects",
+    "Alla": "All", "Bilder": "Images", "Filmer": "Films", "Filtrera": "Filter", "Inga verk här ännu.": "Nothing here yet.",
+    "Se hela projektet": "See the full project", "Se {n} verk": "See {n} projects", "Visa {n} verk med {s}": "Show {n} projects with {s}", "Se {s}": "See {s}",
+    "← Alla projekt": "← All projects", "Fokus": "Focus", "Tid": "Time", "År": "Year", " och ": " and ",
+    "Så gjordes den": "Breakdown", "Föregående": "Previous", "Nästa": "Next", "Öppna bilden i full storlek": "Open the image full size",
+    "Kopiera adressen": "Copy address", "Kopierad": "Copied", "Markera adressen och kopiera": "Select the address and copy",
+    "Välj test": "Choose a test", "Starta om": "Restart", "Helskärm": "Full screen", "Öppna i ny flik": "Open in new tab", "Ladda ner {s}": "Download {s}", "Kör {s}": "Run {s}",
+    "Hoppa till innehållet": "Skip to content", "Huvudmeny": "Main menu", "Genvägar": "Shortcuts",
+    "Utan titel": "Untitled", "Hittar inte filen {s}": "Cannot find the file {s}",
+  },
+
+};

@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#0e0e10">
 <meta name="description" content="Portfolio för en 3D-grafiker: produkter, rekvisita och reklamfilm, från CAD till färdig film.">
 <title>Portfolio</title>
+<link rel="alternate" hreflang="sv" href="https://bachirjanine97-afk.github.io/Portfolio/">
+<link rel="alternate" hreflang="en" href="https://bachirjanine97-afk.github.io/Portfolio/?lang=en">
 <link rel="icon" type="image/svg+xml" href="bilder/ikon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +53,8 @@ section { padding: clamp(56px, 8vw, 112px) var(--kant); }
 .meny nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; border-block: 3px solid transparent; }
 .meny nav a:hover, .meny nav a[aria-current] { border-bottom-color: var(--rosa); }
 .meny .knapp { min-height: 44px; padding: 0 18px; }
+.sprak { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-weight: 600; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.sprak:hover { color: var(--rosa); }
 
 /* Omslag */
 .omslag { position: relative; display: flex; align-items: end; height: calc(100svh - 220px); min-height: 500px; padding-block: 0 44px; overflow: hidden; }
@@ -118,6 +122,9 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 .remsa img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .remsa span { position: absolute; left: 0; top: 0; padding: 5px 14px 6px 10px; background: var(--papper); border: solid var(--svart); border-width: 0 3px 3px 0; font-weight: 700; line-height: 1.3; }
 .remsa li:last-child span { background: var(--rosa); }
+.remsa.tre li:nth-child(n) { grid-column: span 2; aspect-ratio: 1; }
+.breakdown video, .breakdown iframe { display: block; width: 100%; max-height: 78vh; margin-top: 32px; background: var(--svart); border: 3px solid var(--svart); }
+.breakdown iframe { aspect-ratio: 16/9; }
 .grupper { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px clamp(32px, 6vw, 96px); margin-top: 56px; }
 .grupper h3 { padding-bottom: 12px; border-bottom: 3px solid; }
 .grupper li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding: 12px 0; border-bottom: 1px solid #0e0e1033; }
@@ -213,6 +220,11 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
   .visning iframe { aspect-ratio: 16/9; }
 }
 @media (max-width: 480px) {
+  .meny { column-gap: 4px; }
+  .meny .knapp { padding: 0 11px; font-size: 1rem; }
+  .namn { gap: 8px; font-size: 1.375rem; }
+  .namn img { height: 28px; }
+  .remsa.tre span { padding: 2px 7px 3px 5px; font-size: .8125rem; }
   .utvalda { grid-template-columns: minmax(0, 1fr); }
   .utvalda a:nth-child(n) { grid-column: auto; }
   .utvalda a:nth-child(n) .ram { aspect-ratio: 4/3; }
@@ -227,15 +239,17 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 <header class="meny">
   <a class="namn" href="#start"></a>
   <nav aria-label="Huvudmeny"></nav>
+  <a class="sprak" hidden></a>
   <a class="knapp" href="#kontakt">Kontakta mig</a>
 </header>
 <main id="innehall" tabindex="-1">
-  <noscript>Sidan behöver JavaScript för att visa innehållet.</noscript>
+  <noscript>Sidan behöver JavaScript för att visa innehållet. This page needs JavaScript.</noscript>
 </main>
 
 
-<!-- Allt innehåll finns i den här filen: -->
+<!-- Allt innehåll finns i innehall.js. De engelska texterna finns i engelska.js. -->
 <script src="innehall.js"></script>
+<script src="engelska.js"></script>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
@@ -261,11 +275,45 @@ if (typeof INNEHALL === "undefined") {
 }
 const C = { verk: [], tester: [], skills: [], sidor: [], lankar: [], utvalda: [], darfor: [], om: {}, logga: {}, process: {}, ...INNEHALL };
 
+/* ---------- Språk ---------- */
+// Adressen med ?lang=en visar sidan på engelska. Saknas en översättning står svenskan kvar.
+const HAR_EN = typeof ENGELSKA !== "undefined";
+const EN = HAR_EN && new URLSearchParams(location.search).get("lang") === "en" ? ENGELSKA : null;
+const t = (text, byt = {}) => Object.entries(byt).reduce((s, [k, v]) => s.replace(`{${k}}`, v), EN?.ord?.[text] ?? text);
+C.verk = C.verk.map(v => ({ ...v, nyckel: v.titel, id: slug(v.titel || v.fil || "") }));
+if (EN) {
+  for (const k of ["titel", "rubrik", "soker", "kontaktrubrik", "kontakttext"]) if (EN[k]) C[k] = EN[k];
+  if (EN.om) C.om = { ...C.om, text: EN.om };
+  C.darfor = C.darfor.map((d, i) => ({ ...d, ...EN.darfor?.[i] }));
+  C.process = { ...C.process, ...EN.process };
+  C.tester = C.tester.map(x => ({ ...x, ...EN.tester?.[x.titel] }));
+  C.verk = C.verk.map(v => {
+    const { breakdown, ...o } = EN.verk?.[v.titel] || {};
+    return { ...v, ...o, breakdown: v.breakdown && { ...v.breakdown, ...(breakdown && { text: breakdown }) } };
+  });
+  document.documentElement.lang = "en";
+  if (EN.beskrivning) $("meta[name=description]").content = EN.beskrivning;
+}
+$(".hoppa").textContent = t("Hoppa till innehållet");
+$(".meny nav").setAttribute("aria-label", t("Huvudmeny"));
+$(".meny .knapp").textContent = t("Kontakta mig");
+// Språkknappen leder till samma ställe på sidan
+let lasNu = "";
+if (HAR_EN) {
+  const byt = $(".sprak"), adress = () => byt.href = location.pathname + (EN ? "" : "?lang=en") + (location.hash.startsWith("#projekt/") || vyNu !== "start" ? location.hash : lasNu && "#" + lasNu);
+  byt.hidden = false;
+  byt.textContent = EN ? "SV" : "EN";
+  byt.lang = byt.hreflang = EN ? "sv" : "en";
+  byt.setAttribute("aria-label", EN ? "Svenska" : "English");
+  byt.href = location.pathname + (EN ? "" : "?lang=en");
+  ["pointerdown", "focus", "click"].forEach(h => byt.addEventListener(h, adress));
+}
+
 /* ---------- Meny ---------- */
 // Delarna på startsidan nås med ett klick. Tester och egna sidor är egna vyer.
-const DELAR = [["portfolio", "Portfolio"], ["skills", "Skills"], ["om-mig", "Om mig"]];
+const DELAR = [["portfolio", "Portfolio"], ["skills", "Skills"], ["om-mig", t("Om mig")]];
 const VYER = [
-  ...(C.tester.length ? [{ id: "tester", namn: "Tester", visa: visaTester }] : []),
+  ...(C.tester.length ? [{ id: "tester", namn: t("Tester"), visa: visaTester }] : []),
   ...C.sidor.map(s => ({ id: "sida-" + slug(s.namn), namn: s.namn, visa: () => visaEgen(s) })),
 ];
 $(".namn").append(C.logga.meny ? el("img", { src: C.logga.meny, "aria-hidden": "true" }) : "", C.namn);
@@ -282,7 +330,7 @@ function inbaddning(url = "") {
   if (vm) return { src: "https://player.vimeo.com/video/" + vm[1] };
 }
 const arFilm = v => /\.(mp4|webm|mov|m4v|ogv)$/i.test(v.fil || "") || !!inbaddning(v.fil);
-const saknas = fil => el("span", { class: "saknas" }, fil ? "Hittar inte filen " + fil : "Lägg till en fil i innehall.js");
+const saknas = fil => el("span", { class: "saknas" }, fil ? t("Hittar inte filen {s}", { s: fil }) : "Lägg till en fil i innehall.js");
 const bild = (src, alt, extra = {}) => el("img", { src, alt: alt || " ", ...extra, onerror: e => e.target.replaceWith(saknas(src)) });
 
 function miniatyr(v, extra = { loading: "lazy" }) {
@@ -299,12 +347,12 @@ function miniatyr(v, extra = { loading: "lazy" }) {
 }
 
 /* ---------- Startsidan ---------- */
-const verkMedTitel = t => C.verk.find(v => v.titel === t);
-const lank = v => "#projekt/" + slug(v.titel || v.fil || "");
+const verkMedTitel = titel => C.verk.find(v => v.nyckel === titel);
+const lank = v => "#projekt/" + v.id;
 const PROGRAM = new Set(C.skills.filter(g => /program/i.test(g.grupp)).flatMap(g => g.lista.map(s => s.namn)));
-const typ = v => v.typ || (v.skills || []).filter(s => !PROGRAM.has(s)).slice(0, 2).join(" och ");
+const typ = v => v.typ || (v.skills || []).filter(s => !PROGRAM.has(s)).slice(0, 2).map((s, i) => i && EN ? t(s).toLowerCase() : t(s)).join(t(" och "));
 const utvalda = C.utvalda.map(verkMedTitel).filter(Boolean);
-const remsa = () => el("ol", { class: "remsa" }, ...C.process.steg.map(s => el("li", {}, bild(s.bild, s.namn, { loading: "lazy" }), el("span", {}, s.namn))));
+const remsa = steg => el("ol", { class: "remsa" + (steg.length === 3 ? " tre" : "") }, ...steg.map(s => el("li", {}, bild(s.bild, t(s.namn), { loading: "lazy" }), el("span", {}, t(s.namn)))));
 let galleriFilter = "Alla", skillFilter = null;
 
 function visaStart() {
@@ -314,21 +362,21 @@ function visaStart() {
   intro.insertAdjacentHTML("beforeend", klotter);
   intro.append(
     el("p", { class: "rubrik" }, C.rubrik),
-    el("div", { class: "val" }, el("a", { class: "knapp", href: "#portfolio" }, "Se mina jobb"), el("a", { class: "knapp tyst", href: "#kontakt" }, "Kontakta mig")));
+    el("div", { class: "val" }, el("a", { class: "knapp", href: "#portfolio" }, t("Se mina jobb")), el("a", { class: "knapp tyst", href: "#kontakt" }, t("Kontakta mig"))));
   const block = (id, namn, text) => el("a", { href: "#" + id, class: "block-" + id }, el("span", {}, el("b", {}, namn), text));
 
   main.append(
     el("section", { class: "omslag", id: "start" },
       omslag && el("div", { class: "fond" }, miniatyr(omslag, {})), intro,
       omslag && el("a", { class: "skylt", href: lank(omslag) }, omslag.titel)),
-    el("nav", { class: "block", "aria-label": "Genvägar" },
-      block("portfolio", "Portfolio", `${C.verk.length} projekt`), block("skills", "Skills", "Vad jag kan"),
-      block("om-mig", "Om mig", "Vem jag är"), block("kontakt", "Kontakt", C.soker)),
+    el("nav", { class: "block", "aria-label": t("Genvägar") },
+      block("portfolio", "Portfolio", t("{n} projekt", { n: C.verk.length })), block("skills", "Skills", t("Vad jag kan")),
+      block("om-mig", t("Om mig"), t("Vem jag är")), block("kontakt", t("Kontakt"), C.soker)),
     el("section", { id: "portfolio" },
-      el("h2", {}, "Utvalda projekt"),
+      el("h2", {}, t("Utvalda projekt")),
       el("div", { class: "utvalda" }, ...utvalda.map(v => el("a", { href: lank(v) },
         el("span", { class: "ram" }, miniatyr(v)), el("small", {}, typ(v)), el("h3", {}, v.titel)))),
-      el("div", { class: "topp", id: "fler" }, el("h2", { "aria-live": "polite" }), el("div", { class: "filter", role: "group", "aria-label": "Filtrera" })),
+      el("div", { class: "topp", id: "fler" }, el("h2", { "aria-live": "polite" }), el("div", { class: "filter", role: "group", "aria-label": t("Filtrera") })),
       el("div", { class: "galleri" })),
     delSkills(), delOm(), delKontakt());
   ritaGalleri();
@@ -340,13 +388,13 @@ function ritaGalleri() {
   const ofiltrerat = galleriFilter === "Alla" && !skillFilter;
   const val = C.verk.filter(v => ofiltrerat ? !utvalda.includes(v) :
     skillFilter ? (v.skills || []).includes(skillFilter) : arFilm(v) === (galleriFilter === "Filmer"));
-  $("#fler h2").textContent = ofiltrerat ? "Fler projekt" : skillFilter || galleriFilter;
+  $("#fler h2").textContent = t(ofiltrerat ? "Fler projekt" : skillFilter || galleriFilter);
   $(".galleri").replaceChildren(...val.map(v => el("a", { class: "verk", href: lank(v) }, miniatyr(v),
-    el("span", { class: "skylt" + (arFilm(v) ? " film" : "") }, v.titel || "Utan titel"))));
-  if (!val.length) $(".galleri").append(el("p", { class: "tom" }, "Inga verk här ännu."));
+    el("span", { class: "skylt" + (arFilm(v) ? " film" : "") }, v.titel || t("Utan titel")))));
+  if (!val.length) $(".galleri").append(el("p", { class: "tom" }, t("Inga verk här ännu.")));
   $(".filter").replaceChildren(
-    ...["Alla", "Bilder", "Filmer"].map(n => el("button", { "aria-pressed": String(n === galleriFilter && !skillFilter), onclick: () => { galleriFilter = n; skillFilter = null; ritaGalleri(); } }, n)),
-    ...(skillFilter ? [el("button", { "aria-pressed": "true", onclick: () => { skillFilter = null; ritaGalleri(); } }, skillFilter + " ✕")] : []));
+    ...["Alla", "Bilder", "Filmer"].map(n => el("button", { "aria-pressed": String(n === galleriFilter && !skillFilter), onclick: () => { galleriFilter = n; skillFilter = null; ritaGalleri(); } }, t(n))),
+    ...(skillFilter ? [el("button", { "aria-pressed": "true", onclick: () => { skillFilter = null; ritaGalleri(); } }, t(skillFilter) + " ✕")] : []));
 }
 
 function delSkills() {
@@ -354,12 +402,12 @@ function delSkills() {
   return el("section", { class: "papper", id: "skills" },
     el("h2", {}, p.rubrik || "Skills"),
     p.text && el("p", { class: "ingress" }, p.text),
-    p.steg?.length > 0 && remsa(),
-    verkMedTitel(p.verk) && el("a", { class: "lank", href: lank(verkMedTitel(p.verk)) }, "Se hela projektet"),
-    el("div", { class: "grupper" }, ...C.skills.map(g => el("div", {}, el("h3", {}, g.grupp), el("ul", {}, ...g.lista.map(s => {
+    p.steg?.length > 0 && remsa(p.steg),
+    verkMedTitel(p.verk) && el("a", { class: "lank", href: lank(verkMedTitel(p.verk)) }, t("Se hela projektet")),
+    el("div", { class: "grupper" }, ...C.skills.map(g => el("div", {}, el("h3", {}, t(g.grupp)), el("ul", {}, ...g.lista.map(s => {
       const antal = C.verk.filter(v => v.fil && (v.skills || []).includes(s.namn)).length;
-      return el("li", {}, el("b", {}, s.namn), s.text && el("p", {}, s.text),
-        antal > 0 && el("a", { href: "#fler", "aria-label": `Visa ${antal} verk med ${s.namn}`, onclick: () => { skillFilter = s.namn; galleriFilter = "Alla"; ritaGalleri(); setTimeout(() => $("#fler").scrollIntoView({ behavior: "instant" })); } }, `Se ${antal} verk`));
+      return el("li", {}, el("b", {}, t(s.namn)), s.text && el("p", {}, t(s.text)),
+        antal > 0 && el("a", { href: "#fler", "aria-label": t("Visa {n} verk med {s}", { n: antal, s: t(s.namn) }), onclick: () => { skillFilter = s.namn; galleriFilter = "Alla"; ritaGalleri(); setTimeout(() => $("#fler").scrollIntoView({ behavior: "instant" })); } }, t("Se {n} verk", { n: antal })));
     }))))));
 }
 
@@ -367,22 +415,22 @@ function delOm() {
   const logga = C.logga.hel && bild(C.logga.hel, C.logga.text || C.namn, { class: "logga", loading: "lazy" });
   return el("section", { id: "om-mig" },
     el("div", { class: "om" },
-      el("div", { class: "text" }, el("h2", {}, "Om mig"), ...(C.om.text || []).map(t => el("p", {}, t)), C.om.foto && logga),
+      el("div", { class: "text" }, el("h2", {}, t("Om mig")), ...(C.om.text || []).map(p => el("p", {}, p)), C.om.foto && logga),
       C.om.foto ? bild(C.om.foto, C.namn, { class: "foto", loading: "lazy" }) : logga),
     el("ul", { class: "skal" }, ...C.darfor.map(d => {
       const v = verkMedTitel(d.verk);
-      return el("li", {}, el("h3", {}, d.titel), el("p", {}, d.text), v && el("a", { class: "lank", href: lank(v) }, "Se " + v.titel));
+      return el("li", {}, el("h3", {}, d.titel), el("p", {}, d.text), v && el("a", { class: "lank", href: lank(v) }, t("Se {s}", { s: v.titel })));
     })));
 }
 
 function delKontakt() {
   const kopiera = el("button", { class: "knapp", onclick: async () => {
-    try { await navigator.clipboard.writeText(C.epost); kopiera.textContent = "Kopierad"; }
-    catch { kopiera.textContent = "Markera adressen och kopiera"; }
-    setTimeout(() => kopiera.textContent = "Kopiera adressen", 2500);
-  } }, "Kopiera adressen");
+    try { await navigator.clipboard.writeText(C.epost); kopiera.textContent = t("Kopierad"); }
+    catch { kopiera.textContent = t("Markera adressen och kopiera"); }
+    setTimeout(() => kopiera.textContent = t("Kopiera adressen"), 2500);
+  } }, t("Kopiera adressen"));
   return el("section", { class: "kontakt", id: "kontakt" },
-    el("h2", {}, C.kontaktrubrik || "Kontakt"), C.kontakttext && el("p", {}, C.kontakttext),
+    el("h2", {}, C.kontaktrubrik || t("Kontakt")), C.kontakttext && el("p", {}, C.kontakttext),
     C.epost && el("a", { class: "epost", href: "mailto:" + C.epost }, C.epost),
     el("div", { class: "val" }, C.epost && kopiera,
       ...C.lankar.filter(l => l.url).map(l => el("a", { class: "knapp", href: l.url, target: "_blank", rel: "noopener" }, l.namn))));
@@ -392,7 +440,7 @@ function delKontakt() {
 let spanare;
 function spana() {
   spanare?.disconnect();
-  spanare = new IntersectionObserver(p => p.forEach(e => { if (e.isIntersecting) markera(e.target.id); }), { rootMargin: "-45% 0px -50%" });
+  spanare = new IntersectionObserver(p => p.forEach(e => { if (e.isIntersecting) markera(lasNu = e.target.id); }), { rootMargin: "-45% 0px -50%" });
   main.querySelectorAll("section[id]").forEach(s => spanare.observe(s));
 }
 
@@ -403,13 +451,13 @@ function visaProjekt(v) {
   if (!v.fil) media = saknas();
   else if (inb) media = el("iframe", { src: inb.src, title: v.titel, allow: "autoplay; fullscreen; picture-in-picture", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" });
   else if (arFilm(v)) media = el("video", { src: v.fil, poster: v.omslag, controls: true, autoplay: true, playsinline: true, onerror: () => media.replaceWith(saknas(v.fil)) });
-  else media = el("a", { href: v.fil, target: "_blank", rel: "noopener", "aria-label": "Öppna bilden i full storlek" }, bild(v.fil, v.titel));
+  else media = el("a", { href: v.fil, target: "_blank", rel: "noopener", "aria-label": t("Öppna bilden i full storlek") }, bild(v.fil, v.titel));
 
   const alla = v.skills || [];
   const fakta = [
-    ["Fokus", alla.filter(s => !PROGRAM.has(s)).join(", ")],
-    ["Program", alla.filter(s => PROGRAM.has(s)).join(", ")],
-    ["Tid", v.tid], ["År", v.ar],
+    [t("Fokus"), alla.filter(s => !PROGRAM.has(s)).map(s => t(s)).join(", ")],
+    [t("Program"), alla.filter(s => PROGRAM.has(s)).join(", ")],
+    [t("Tid"), v.tid], [t("År"), v.ar],
   ].filter(f => f[1]);
   const granne = (steg, text) => {
     const g = C.verk[(i + steg + antal) % antal];
@@ -417,39 +465,49 @@ function visaProjekt(v) {
   };
   main.append(
     el("section", { class: "projekt" },
-      el("a", { class: "lank", href: "#portfolio", "data-tillbaka": true }, "← Alla projekt"),
-      el("div", { class: "projekttopp" }, el("h1", {}, v.titel || "Utan titel"), el("p", { class: "typ" }, typ(v))),
+      el("a", { class: "lank", href: "#portfolio", "data-tillbaka": true }, t("← Alla projekt")),
+      el("div", { class: "projekttopp" }, el("h1", {}, v.titel || t("Utan titel")), el("p", { class: "typ" }, typ(v))),
       el("div", { class: "visning" }, media),
       el("div", { class: "fakta" }, el("p", {}, v.text || ""),
         el("dl", {}, ...fakta.map(([a, b]) => el("div", {}, el("dt", {}, a), el("dd", {}, b)))))),
-    C.process.verk === v.titel && C.process.steg?.length ? el("section", { class: "papper" }, el("h2", {}, C.process.rubrik), remsa()) : "",
-    antal > 1 ? el("nav", { class: "grannar", "aria-label": "Fler projekt" }, granne(-1, "Föregående"), granne(1, "Nästa")) : "",
+    v.breakdown ? delBreakdown(v) : "",
+    C.process.verk === v.nyckel && C.process.steg?.length ? el("section", { class: "papper" }, el("h2", {}, C.process.rubrik), remsa(C.process.steg)) : "",
+    antal > 1 ? el("nav", { class: "grannar", "aria-label": t("Fler projekt") }, granne(-1, t("Föregående")), granne(1, t("Nästa"))) : "",
     delKontakt());
+}
+
+// Hur verket gjordes: en film, några steg eller både och
+function delBreakdown(v) {
+  const b = v.breakdown, namn = t("Så gjordes den"), inb = inbaddning(b.fil);
+  let film = "";
+  if (inb) film = el("iframe", { src: inb.src, title: namn, loading: "lazy", allow: "fullscreen; picture-in-picture", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" });
+  else if (b.fil) film = el("video", { src: b.fil, poster: b.omslag, controls: true, playsinline: true, preload: b.omslag ? "none" : "metadata", "aria-label": namn, onerror: () => film.replaceWith(saknas(b.fil)) });
+  return el("section", { class: "papper breakdown" }, el("h2", {}, namn), b.text && el("p", { class: "ingress" }, b.text), film, b.steg?.length > 0 && remsa(b.steg));
 }
 
 /* ---------- Tester ---------- */
 function visaTester() {
-  const lista = el("div", { class: "testlista", role: "group", "aria-label": "Välj test" });
+  const lista = el("div", { class: "testlista", role: "group", "aria-label": t("Välj test") });
   const text = el("p"), verktyg = el("div", { class: "verktyg" }), scen = el("div", { class: "scen" });
-  const arWebb = t => /(\.html?|\/)([?#].*)?$/i.test(t.fil);
-  const kor = t => {
-    scen.replaceChildren(el("iframe", { src: t.fil, title: t.titel, allow: "autoplay; fullscreen; gamepad; xr-spatial-tracking" }));
+  const arWebb = x => /(\.html?|\/)([?#].*)?$/i.test(x.fil);
+  const kor = x => {
+    scen.replaceChildren(el("iframe", { src: x.fil + (EN && !/[?#]/.test(x.fil) ? "?lang=en" : ""), title: x.titel, allow: "autoplay; fullscreen; gamepad; xr-spatial-tracking" }));
     verktyg.hidden = false;
   };
-  function valj(t, starta) {
-    [...lista.children].forEach((b, i) => b.setAttribute("aria-pressed", String(C.tester[i] === t)));
-    text.textContent = t.text || "";
+  function valj(x, starta) {
+    [...lista.children].forEach((b, i) => b.setAttribute("aria-pressed", String(C.tester[i] === x)));
+    text.textContent = x.text || "";
     verktyg.hidden = true;
     verktyg.replaceChildren(
-      el("button", { onclick: () => kor(t) }, "Starta om"),
-      el("button", { onclick: () => scen.requestFullscreen?.() }, "Helskärm"),
-      el("a", { href: t.fil, target: "_blank", rel: "noopener" }, "Öppna i ny flik"));
-    if (!arWebb(t)) scen.replaceChildren(el("a", { class: "knapp", href: t.fil, download: true }, "Ladda ner " + t.titel));
-    else if (starta) kor(t);
-    else scen.replaceChildren(el("button", { class: "knapp", onclick: () => kor(t) }, "Kör " + t.titel));
+      el("button", { onclick: () => kor(x) }, t("Starta om")),
+      el("button", { onclick: () => scen.requestFullscreen?.() }, t("Helskärm")),
+      el("a", { href: x.fil, target: "_blank", rel: "noopener" }, t("Öppna i ny flik")));
+    if (!arWebb(x)) scen.replaceChildren(el("a", { class: "knapp", href: x.fil, download: true }, t("Ladda ner {s}", { s: x.titel })));
+    else if (starta) kor(x);
+    else scen.replaceChildren(el("button", { class: "knapp", onclick: () => kor(x) }, t("Kör {s}", { s: x.titel })));
   }
-  C.tester.forEach(t => lista.append(el("button", { onclick: () => valj(t, true) }, t.titel)));
-  main.append(el("section", {}, el("h2", {}, "Tester"), lista, el("div", { class: "testinfo" }, text, verktyg), scen));
+  C.tester.forEach(x => lista.append(el("button", { onclick: () => valj(x, true) }, x.titel)));
+  main.append(el("section", {}, el("h2", {}, t("Tester")), lista, el("div", { class: "testinfo" }, text, verktyg), scen));
   valj(C.tester[0], false);
 }
 

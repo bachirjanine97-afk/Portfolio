@@ -14,6 +14,8 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 | Ändra serieremsan | Byt bilder och ord under `process` |
 | Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |
 | Lägga till en film | Ladda upp en `.mp4` i `filmer/`, eller använd en länk till YouTube eller Vimeo |
+| Visa hur ett verk gjordes | Lägg till `breakdown` i verket, med `text`, `fil` och `omslag`. Se After Midnight i `innehall.js` |
+| Ändra den engelska versionen | Ändra texterna i `engelska.js`. Saknas en översättning visas svenskan |
 | Lägga till ett test | Ladda upp det i `tester/` och lägg till ett block under `tester` |
 | Ändra färdigheter | Ändra listan under `skills` |
 | Lägga till en sida | Kopiera `sidor/mall.html`, döp om kopian och lägg till en rad under `sidor` |
@@ -25,7 +27,7 @@ Exempel på ett verk:
 {
   titel: "Rymdskepp",
   fil: "bilder/rymdskepp.jpg",
-  info: "Blender, 2026",
+  ar: "2026",
   text: "Slutprojekt i kursen hårdytemodellering.",
   skills: ["Modellering", "Rendering"],
 },
@@ -33,6 +35,8 @@ Exempel på ett verk:
 
 ## Bra att veta
 
+- Länken till den engelska sidan är https://bachirjanine97-afk.github.io/Portfolio/?lang=en
+- I `engelska.js` hittas varje verk på sin svenska titel. Byter du titel i `innehall.js` behöver du byta där också.
 - Filnamn är känsliga för stora och små bokstäver. Undvik mellanslag och å, ä, ö.
 - GitHub tar emot högst 25 MB per fil via webbläsaren. Lägg större filmer på YouTube eller Vimeo.
 - Spara bilder som `.jpg` eller `.webp`, gärna högst 2500 pixlar breda, så laddar sidan snabbt.

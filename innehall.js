@@ -4,6 +4,7 @@
    - Text står mellan "citattecken".
    - Varje rad och varje { block } avslutas med ett komma.
    - Filnamn måste stämma exakt, även stora och små bokstäver.
+   - De engelska texterna finns i engelska.js. Ändra gärna där också.
    ===================================================================== */
 
 const INNEHALL = {
@@ -78,6 +79,7 @@ const INNEHALL = {
        tid     hur lång tid det tog, t.ex. "40 timmar"
        skills  färdigheter och program du använde (samma namn som under SKILLS)
        omslag  stillbild till en film, t.ex. "bilder/omslag.jpg"
+       breakdown  hur verket gjordes: text, fil + omslag och steg (se Borrmaskin)
                                                                          */
   verk: [
     {
@@ -105,6 +107,11 @@ const INNEHALL = {
       ar: "2026",
       text: "Reklamfilm för ett påhittat kaffemärke.",
       skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
+      breakdown: {
+        text: "Scenen byggs upp bit för bit, från tomt rutnät till färdig uppställning.",
+        fil: "filmer/after-midnight-breakdown.mp4",
+        omslag: "bilder/after-midnight-breakdown.jpg",
+      },
     },
     {
       titel: "Latitude Arktis",
@@ -215,6 +222,11 @@ const INNEHALL = {
       ar: "2026",
       text: "Sprängskiss av en makrolupp för mobilkameran.",
       skills: ["Modellering", "Rendering", "Blender"],
+      breakdown: {
+        text: "Filmen plockar isär luppen och visar hur delarna sitter ihop.",
+        fil: "filmer/makrolupp-breakdown.mp4",
+        omslag: "bilder/makrolupp-breakdown.jpg",
+      },
     },
     {
       titel: "Spår",
@@ -223,14 +235,29 @@ const INNEHALL = {
       ar: "2026",
       text: "Produktbild med glasögon, fodral och förpackning.",
       skills: ["Texturering", "Ljussättning", "Rendering"],
+      breakdown: {
+        text: "Materialen på nära håll: fodralet, glasögonen och en hjälm.",
+        fil: "filmer/spar-breakdown.mp4",
+        omslag: "bilder/spar-breakdown.jpg",
+      },
     },
     {
-      titel: "CAD-verktyg",
+      titel: "Borrmaskin",
       fil: "bilder/cad-verktyg.jpg",
       typ: "Skolprojekt",
       ar: "2026",
-      text: "Handverktyg modellerat i CAD.",
+      text: "Borrmaskin modellerad i CAD.",
       skills: ["Modellering", "Rendering"],
+      breakdown: {
+        text: "Borrmaskinen från alla håll, och stegen från CAD-modell till färdig bild.",
+        fil: "filmer/borrmaskin-rotation.mp4",
+        omslag: "bilder/borrmaskin-rotation.jpg",
+        steg: [
+          { namn: "CAD", bild: "bilder/borrmaskin-steg-1.jpg" },
+          { namn: "Wireframe", bild: "bilder/borrmaskin-steg-2.jpg" },
+          { namn: "Klar!", bild: "bilder/borrmaskin-steg-3.jpg" },
+        ],
+      },
     },
   ],
 
