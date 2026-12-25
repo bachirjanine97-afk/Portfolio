@@ -14,8 +14,9 @@
 </head>
 <body>
 <canvas></canvas>
-<label>Ljusets riktning <input type="range" min="-180" max="180" value="-40"></label>
+<label><span>Ljusets riktning</span> <input type="range" min="-180" max="180" value="-40"></label>
 <script>
+if (/lang=en/.test(location.search)) { document.documentElement.lang = "en"; document.title = "Light Test"; document.querySelector("span").textContent = "Light direction"; }
 const c = document.querySelector("canvas"), g = c.getContext("2d"), reglage = document.querySelector("input");
 const NU = 56, NV = 28, T = Math.PI * 2;
 let yaw = .6, pitch = .9;
