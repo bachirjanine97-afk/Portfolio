@@ -10,7 +10,7 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 | Byta bilden högst upp | Skriv en verktitel under `omslag` |
 | Välja utvalda projekt | Skriv titlarna under `utvalda`. Den första visas störst |
 | Visa hur lång tid ett projekt tog | Lägg till `tid: "40 timmar",` i verket |
-| Lägga in ett foto på dig | Lägg bilden i `bilder/` och skriv sökvägen vid `foto` under `om` |
+| Byta fotot på dig | Lägg bilden i `bilder/` och skriv sökvägen vid `foto` under `om` |
 | Ändra serieremsan | Byt bilder och ord under `process` |
 | Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |
 | Lägga till en film | Ladda upp en `.mp4` i `filmer/`, eller använd en länk till YouTube eller Vimeo |

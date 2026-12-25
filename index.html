@@ -129,7 +129,8 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 /* Om mig */
 .om { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 6vw, 96px); align-items: center; }
 .om .text p { margin-top: 20px; max-width: 48ch; font-size: 1.25rem; }
-.om .foto { display: block; width: 100%; aspect-ratio: 5/4; object-fit: cover; border: 3px solid var(--papper); }
+.om .foto { display: block; width: min(100%, 520px); aspect-ratio: 4/5; margin-left: auto; object-fit: cover; border: 3px solid var(--papper); }
+.om .text .logga { width: min(70%, 260px); margin: 48px 0 0; }
 .om .logga { display: block; width: min(100%, 460px); aspect-ratio: 1480/1420; margin-inline: auto; }
 .skal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 72px; }
 .skal li { padding-top: 20px; border-top: 3px solid var(--papper); }
@@ -363,11 +364,11 @@ function delSkills() {
 }
 
 function delOm() {
-  const bildfil = C.om.foto || C.logga.hel;
+  const logga = C.logga.hel && bild(C.logga.hel, C.logga.text || C.namn, { class: "logga", loading: "lazy" });
   return el("section", { id: "om-mig" },
     el("div", { class: "om" },
-      el("div", { class: "text" }, el("h2", {}, "Om mig"), ...(C.om.text || []).map(t => el("p", {}, t))),
-      bildfil && bild(bildfil, C.om.foto ? C.namn : C.logga.text || C.namn, { class: C.om.foto ? "foto" : "logga", loading: "lazy" })),
+      el("div", { class: "text" }, el("h2", {}, "Om mig"), ...(C.om.text || []).map(t => el("p", {}, t)), C.om.foto && logga),
+      C.om.foto ? bild(C.om.foto, C.namn, { class: "foto", loading: "lazy" }) : logga),
     el("ul", { class: "skal" }, ...C.darfor.map(d => {
       const v = verkMedTitel(d.verk);
       return el("li", {}, el("h3", {}, d.titel), el("p", {}, d.text), v && el("a", { class: "lank", href: lank(v) }, "Se " + v.titel));

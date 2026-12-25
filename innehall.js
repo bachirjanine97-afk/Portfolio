@@ -17,7 +17,7 @@ const INNEHALL = {
   // Din logga. Ikonen i webbläsarfliken är filen bilder/ikon.svg.
   logga: {
     meny: "bilder/monogram.svg",   // liten, bredvid namnet i menyn
-    hel: "bilder/logga.svg",       // hela loggan, visas i Om mig tills du lägger in ett foto
+    hel: "bilder/logga.svg",       // hela loggan, under Om mig
     text: "Bachir JV, Render Riot",
   },
 
@@ -26,7 +26,7 @@ const INNEHALL = {
   utvalda: ["Rullskridsko", "Amara Odores", "Latitude Arktis", "After Midnight", "Tors hammare"],   // den första visas störst
 
   om: {
-    foto: "",   // valfritt, t.ex. "bilder/jag.jpg"
+    foto: "bilder/bachir.jpg",
     text: [
       "Jag heter Bachir och läser 3D-animation och visualisering på Högskolan Väst. Jag gör produkter, rekvisita och reklamfilm.",
       "Jag lyssnar på mgk och är ett fan av både Marvel och DC. Punken syns i neonljuset, nörden i runorna på Tors hammare.",
