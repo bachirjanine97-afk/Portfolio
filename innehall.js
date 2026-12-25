@@ -17,12 +17,13 @@ const INNEHALL = {
   // Din logga. Ikonen i webbläsarfliken är filen bilder/ikon.svg.
   logga: {
     meny: "bilder/monogram.svg",   // liten, bredvid namnet i menyn
-    hel: "bilder/logga.svg",       // hela loggan, under Om mig
+    hel: "bilder/logga.svg",       // hela loggan, visas i Om mig tills du lägger in ett foto
     text: "Bachir JV, Render Riot",
   },
 
-  // Tre verk som visas stort högst upp. Skriv titlarna precis som i "verk".
-  omslag: ["Tors hammare", "Amara Odores", "After Midnight"],
+  // Skriv titlarna precis som i "verk".
+  omslag: "Tors hammare",   // den stora bilden högst upp, helst en liggande
+  utvalda: ["Rullskridsko", "Amara Odores", "Latitude Arktis", "After Midnight", "Tors hammare"],   // den första visas störst
 
   om: {
     foto: "",   // valfritt, t.ex. "bilder/jag.jpg"
@@ -71,9 +72,10 @@ const INNEHALL = {
 
      Bara "titel" och "fil" behövs. Resten är valfritt:
        text    beskrivning som visas när man öppnar verket
-       info    kort rad under titeln, t.ex. program och år
-       stor    true = dubbelt så bred ruta
-       skills  färdigheter du använde (samma namn som under SKILLS)
+       typ     t.ex. "Skolprojekt" eller "Kunduppdrag"
+       ar      året du gjorde det
+       tid     hur lång tid det tog, t.ex. "40 timmar"
+       skills  färdigheter och program du använde (samma namn som under SKILLS)
        omslag  stillbild till en film, t.ex. "bilder/omslag.jpg"
                                                                          */
   verk: [
@@ -81,7 +83,8 @@ const INNEHALL = {
       titel: "Amara Odores",
       fil: "filmer/amara-odores.mp4",
       omslag: "bilder/amara-odores.jpg",
-      info: "Kunduppdrag, Blender, 2026",
+      typ: "Kunduppdrag",
+      ar: "2026",
       text: "Lanseringsfilm för parfymen Midnight Oud. Jag byggde flaskan från grunden och gjorde material, ljus, animation och rendering.",
       skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Rendering", "Blender"],
     },
@@ -89,25 +92,25 @@ const INNEHALL = {
       titel: "Rullskridsko",
       fil: "filmer/rullskridsko.mp4",
       omslag: "bilder/rullskridsko.jpg",
-      info: "Skolprojekt, 2026",
+      typ: "Skolprojekt",
+      ar: "2026",
       text: "Från CAD och skulptering till färdig modell. Skon är inspirerad av Adidas. Ett skolprojekt utan koppling till varumärket.",
-      stor: true,
       skills: ["Modellering", "Texturering", "Animation"],
     },
     {
       titel: "After Midnight",
       fil: "filmer/after-midnight.mp4",
       omslag: "bilder/after-midnight.jpg",
-      info: "Blender, 2026",
+      ar: "2026",
       text: "Reklamfilm för ett påhittat kaffemärke.",
-      stor: true,
       skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
     },
     {
       titel: "Latitude Arktis",
       fil: "filmer/latitude.mp4",
       omslag: "bilder/latitude.jpg",
-      info: "Eget projekt, Blender, 2026",
+      typ: "Eget projekt",
+      ar: "2026",
       text: "Reklamfilm för en dryck med is och granatäpple.",
       skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Blender"],
     },
@@ -115,7 +118,8 @@ const INNEHALL = {
       titel: "Tors hammare",
       fil: "filmer/hammare.mp4",
       omslag: "bilder/hammare.jpg",
-      info: "Skolprojekt, fan art, 2026",
+      typ: "Skolprojekt, fan art",
+      ar: "2026",
       text: "Hammaren Mjölner i ett oväder med blixtar och regn.",
       skills: ["Modellering", "Texturering", "Animation"],
     },
@@ -123,7 +127,8 @@ const INNEHALL = {
       titel: "Hawas Ice",
       fil: "filmer/hawas-ice.mp4",
       omslag: "bilder/hawas-ice.jpg",
-      info: "Eget projekt, 2026",
+      typ: "Eget projekt",
+      ar: "2026",
       text: "Produktfilm där parfymflaskan byggs upp av glittrande partiklar.",
       skills: ["Modellering", "Ljussättning", "Animation"],
     },
@@ -131,7 +136,7 @@ const INNEHALL = {
       titel: "Solglasögon i regn",
       fil: "filmer/solglasogon.mp4",
       omslag: "bilder/solglasogon.jpg",
-      info: "2026",
+      ar: "2026",
       text: "Produktfilm med vattendroppar på glas och metall.",
       skills: ["Texturering", "Ljussättning", "Animation"],
     },
@@ -139,16 +144,17 @@ const INNEHALL = {
       titel: "The Flash",
       fil: "filmer/flash.mp4",
       omslag: "bilder/flash.jpg",
-      info: "Fan art, 2026",
+      typ: "Fan art",
+      ar: "2026",
       text: "Emblemet laddas upp och tänds.",
-      stor: true,
       skills: ["Modellering", "Ljussättning", "Animation"],
     },
     {
       titel: "Kryptonit",
       fil: "filmer/kryptonit.mp4",
       omslag: "bilder/kryptonit.jpg",
-      info: "Fan art, 2026",
+      typ: "Fan art",
+      ar: "2026",
       text: "En låda från Luthor Corp öppnas. Superman borde hålla sig borta.",
       skills: ["Modellering", "Texturering", "Ljussättning", "Animation"],
     },
@@ -156,7 +162,8 @@ const INNEHALL = {
       titel: "Höstgungan",
       fil: "filmer/hostgungan.mp4",
       omslag: "bilder/hostgungan.jpg",
-      info: "Miljö, 2026",
+      typ: "Miljö",
+      ar: "2026",
       text: "En gunga under höstträden i solnedgång.",
       skills: ["Ljussättning", "Animation"],
     },
@@ -164,7 +171,8 @@ const INNEHALL = {
       titel: "Hörlurar",
       fil: "filmer/horlurar.mp4",
       omslag: "bilder/horlurar.jpg",
-      info: "Eget projekt, 2026",
+      typ: "Eget projekt",
+      ar: "2026",
       text: "Produktfilm som visar hörlurarna i flera färger.",
       skills: ["Modellering", "Texturering", "Animation"],
     },
@@ -172,7 +180,8 @@ const INNEHALL = {
       titel: "Ljussabel",
       fil: "filmer/ljussabel.mp4",
       omslag: "bilder/ljussabel.jpg",
-      info: "Fan art, 2026",
+      typ: "Fan art",
+      ar: "2026",
       text: "Anakins ljussabel går från blått till rött.",
       skills: ["Modellering", "Ljussättning", "Animation"],
     },
@@ -180,7 +189,7 @@ const INNEHALL = {
       titel: "Holiday Coffee",
       fil: "filmer/holiday-coffee.mp4",
       omslag: "bilder/holiday-coffee.jpg",
-      info: "Blender, 2026",
+      ar: "2026",
       text: "Produktfilm för en kaffeburk i julutgåva.",
       skills: ["Modellering", "Texturering", "Animation", "Blender"],
     },
@@ -188,34 +197,37 @@ const INNEHALL = {
       titel: "Kastblad",
       fil: "filmer/kastblad.mp4",
       omslag: "bilder/kastblad.jpg",
-      info: "Blender, 2026",
+      ar: "2026",
       text: "Ett kastblad slår in i en stenyta.",
       skills: ["Modellering", "Animation", "Blender"],
     },
     {
       titel: "Baby Yoda",
       fil: "bilder/baby-yoda.jpg",
-      info: "Blender, fan art, 2026",
+      typ: "Fan art",
+      ar: "2026",
       skills: ["Modellering", "Rendering", "Blender"],
     },
     {
       titel: "Makrolupp",
       fil: "bilder/makrolupp.jpg",
-      info: "Blender, 2026",
+      ar: "2026",
       text: "Sprängskiss av en makrolupp för mobilkameran.",
       skills: ["Modellering", "Rendering", "Blender"],
     },
     {
       titel: "Spår",
       fil: "bilder/spar-glasogon.jpg",
-      info: "Skolprojekt, 2026",
+      typ: "Skolprojekt",
+      ar: "2026",
       text: "Produktbild med glasögon, fodral och förpackning.",
       skills: ["Texturering", "Ljussättning", "Rendering"],
     },
     {
       titel: "CAD-verktyg",
       fil: "bilder/cad-verktyg.jpg",
-      info: "Skolprojekt, 2026",
+      typ: "Skolprojekt",
+      ar: "2026",
       text: "Handverktyg modellerat i CAD.",
       skills: ["Modellering", "Rendering"],
     },
@@ -240,6 +252,7 @@ const INNEHALL = {
      "process" är serieremsan. Grupperna under den är dina färdigheter.
      "text" är valfritt.                                                 */
   process: {
+    verk: "Rullskridsko",   // projektet som remsan hör till
     rubrik: "Från CAD till färdig produkt",
     text: "Så här blev rullskridskon till, steg för steg.",
     steg: [
