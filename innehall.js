@@ -36,15 +36,6 @@ const INNEHALL = {
                                                                          */
   verk: [
     {
-      titel: "Double Edge",
-      fil: "filmer/double-edge.mp4",
-      omslag: "bilder/double-edge.jpg",
-      info: "Blender, 2026",
-      text: "En elgitarr formad som ett rakblad.",
-      stor: true,
-      skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
-    },
-    {
       titel: "Tors hammare",
       fil: "filmer/hammare.mp4",
       omslag: "bilder/hammare.jpg",
@@ -76,14 +67,6 @@ const INNEHALL = {
       info: "2026",
       text: "Produktfilm med vattendroppar på glas och metall.",
       skills: ["Texturering", "Ljussättning", "Animation"],
-    },
-    {
-      titel: "Outpost One",
-      fil: "filmer/outpost-one.mp4",
-      omslag: "bilder/outpost-one.jpg",
-      info: "Blender, 2026",
-      text: "Science fiction-film om ett bärbart energisystem.",
-      skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
     },
     {
       titel: "Holiday Coffee",
