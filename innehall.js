@@ -14,6 +14,13 @@ const INNEHALL = {
   rubrik: "3D-grafiker som tar idén hela vägen, från CAD till färdig film.",
   soker: "Söker LIA och jobb.",
 
+  // Din logga. Ikonen i webbläsarfliken är filen bilder/ikon.svg.
+  logga: {
+    meny: "bilder/monogram.svg",   // liten, bredvid namnet i menyn
+    hel: "bilder/logga.svg",       // hela loggan, under Om mig
+    text: "Bachir JV, Render Riot",
+  },
+
   // Tre verk som visas stort högst upp. Skriv titlarna precis som i "verk".
   omslag: ["Tors hammare", "Amara Odores", "After Midnight"],
 

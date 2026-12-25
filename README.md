@@ -6,6 +6,7 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 | --- | --- |
 | Ändra texten om dig | Ändra `rubrik`, `om` och `darfor` |
 | Lägga till LinkedIn eller Instagram | Klistra in länken under `lankar`. Tomma länkar visas inte |
+| Byta logga | Ersätt `logga.svg`, `monogram.svg` och `ikon.svg` i `bilder/` |
 | Byta bilderna högst upp | Skriv tre verktitlar under `omslag` |
 | Ändra serieremsan | Byt bilder och ord under `process` |
 | Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |

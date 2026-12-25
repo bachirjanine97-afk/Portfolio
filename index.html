@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0e0e10">
 <meta name="description" content="Portfolio för en 3D-grafiker: produkter, rekvisita och reklamfilm, från CAD till färdig film.">
 <title>Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0e10'/%3E%3Cpath d='M19 2L6 18h8l-2 12 14-17h-8z' fill='%23ff3d8b'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="bilder/ikon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Protest+Revolution&family=Protest+Strike&display=swap">
@@ -45,7 +45,8 @@ section { padding: clamp(56px, 8vw, 112px) var(--kant); }
 
 /* Meny */
 .meny { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px 32px; min-height: 64px; padding: 0 var(--kant); background: var(--svart); border-bottom: 2px solid var(--linje); }
-.namn { font: 400 1.625rem/1 var(--punk); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.namn img { display: block; height: 34px; }
+.namn { display: flex; align-items: center; gap: 12px; font: 400 1.625rem/1 var(--punk); text-decoration: none; margin-right: auto; white-space: nowrap; }
 .meny nav { display: flex; gap: 0 28px; }
 .meny nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; border-block: 3px solid transparent; }
 .meny nav a:hover, .meny nav a[aria-current] { border-bottom-color: var(--rosa); }
@@ -111,6 +112,8 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 .skal p { margin-top: 8px; max-width: 56ch; }
 .lank { margin-top: 10px; min-height: 32px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .lank:hover { color: var(--rosa); }
+
+.om .logga { display: block; width: min(100%, 380px); margin-top: 48px; }
 
 /* Kontakt */
 .kontakt { background: var(--rosa); color: var(--svart); }
@@ -217,7 +220,7 @@ if (typeof INNEHALL === "undefined") {
     el("p", {}, "Oftast saknas ett komma eller ett citattecken i det du ändrade senast. Webbläsarens konsol (F12) visar vilken rad det gäller.")));
   throw new Error("innehall.js saknas eller innehåller ett skrivfel");
 }
-const C = { verk: [], tester: [], skills: [], sidor: [], lankar: [], omslag: [], darfor: [], om: {}, process: {}, ...INNEHALL };
+const C = { verk: [], tester: [], skills: [], sidor: [], lankar: [], omslag: [], darfor: [], om: {}, logga: {}, process: {}, ...INNEHALL };
 
 /* ---------- Meny ---------- */
 // Delarna på startsidan nås med ett klick. Tester och egna sidor är egna vyer.
@@ -226,7 +229,7 @@ const VYER = [
   ...(C.tester.length ? [{ id: "tester", namn: "Tester", visa: visaTester }] : []),
   ...C.sidor.map(s => ({ id: "sida-" + slug(s.namn), namn: s.namn, visa: () => visaEgen(s) })),
 ];
-$(".namn").textContent = C.namn;
+$(".namn").append(C.logga.meny ? el("img", { src: C.logga.meny, "aria-hidden": "true" }) : "", C.namn);
 [...DELAR, ...VYER.map(v => [v.id, v.namn])].forEach(([id, namn]) => $("nav").append(el("a", { href: "#" + id }, namn)));
 function markera(id) {
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
@@ -312,7 +315,8 @@ function delOm() {
   return el("section", { class: "om", id: "om-mig" },
     el("div", { class: "text" }, el("h2", {}, "Om mig"),
       C.om.foto && bild(C.om.foto, C.namn, { class: "foto" }),
-      ...(C.om.text || []).map(t => el("p", {}, t))),
+      ...(C.om.text || []).map(t => el("p", {}, t)),
+      C.logga.hel && bild(C.logga.hel, C.logga.text || C.namn, { class: "logga", loading: "lazy" })),
     el("ul", { class: "skal" }, ...C.darfor.map(d => {
       const v = verkMedTitel(d.verk);
       return el("li", {}, el("h3", {}, d.titel), el("p", {}, d.text),
