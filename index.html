@@ -4,153 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Portfolio med 3D-grafik, bilder, filmer och tester.">
+<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Portfolio för en 3D-grafiker: produkter, rekvisita och reklamfilm, från CAD till färdig film.">
 <title>Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M13 19V4' stroke='%235b9bf5'/%3E%3Cpath d='M13 19l15 5' stroke='%23f2606a'/%3E%3Cpath d='M13 19L4 28' stroke='%2393c94a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0e10'/%3E%3Cpath d='M19 2L6 18h8l-2 12 14-17h-8z' fill='%23ff3d8b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Protest+Revolution&family=Protest+Strike&display=swap">
 <style>
-/* Byt färger här. Varje menyval har sin axelfärg: X, Y och Z. */
+/* Byt färger här */
 :root {
-  --bg: #17181b;
-  --yta: #212327;
-  --linje: #363940;
-  --text: #ecebe7;
-  --dov: #a3a5ac;
-  --x: #f2606a;
-  --y: #93c94a;
-  --z: #5b9bf5;
-  --accent: var(--x);
-  --meny: 256px;
+  --svart: #0e0e10;
+  --papper: #f3f0e9;
+  --rosa: #ff3d8b;
+  --gra: #a9a7a3;
+  --linje: #34343a;
+  --kant: clamp(20px, 5vw, 72px);
+  --punk: "Protest Revolution", "Familjen Grotesk", sans-serif;
+  --rubrik: "Protest Strike", "Familjen Grotesk", sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 400 1.0625rem/1.55 "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
-}
-h1, h2, h3, p, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--svart); color: var(--papper); font: 400 1.125rem/1.55 "Familjen Grotesk", "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
 main:focus { outline: none; }
+h2 { font: 400 clamp(2.25rem, 5vw, 4rem)/1 var(--rubrik); text-wrap: balance; }
+h3 { font: 400 1.625rem/1.15 var(--rubrik); }
+section { padding: clamp(56px, 8vw, 112px) var(--kant); }
 .hoppa { position: absolute; left: -999px; }
-.hoppa:focus { left: 16px; top: 16px; z-index: 9; background: var(--yta); padding: 8px 12px; }
+.hoppa:focus { left: 16px; top: 16px; z-index: 9; background: var(--papper); color: var(--svart); padding: 8px 12px; }
+.knapp { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--rosa); color: var(--svart); font-weight: 700; text-decoration: none; border: 2px solid var(--rosa); }
+.knapp:hover { background: var(--papper); border-color: var(--papper); }
+.knapp.tyst { background: none; color: var(--papper); border-color: var(--papper); }
+.knapp.tyst:hover { background: var(--papper); color: var(--svart); }
 
 /* Meny */
-.meny {
-  position: fixed; inset: 0 auto 0 0; width: var(--meny); padding: 32px 24px 24px;
-  border-right: 1px solid var(--linje); display: flex; flex-direction: column; overflow-y: auto;
-}
-.namn { font-size: 1.375rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
-.titel { color: var(--dov); }
-.meny nav { margin-top: 40px; }
-.meny nav a {
-  display: flex; align-items: center; gap: 12px; min-height: 44px;
-  text-decoration: none; font-weight: 500; font-size: 1.125rem; color: var(--dov);
-}
-.meny nav a::before {
-  content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--axel);
-  transition: width .25s;
-}
-.meny nav a:hover, .meny nav a[aria-current] { color: var(--text); }
-.meny nav a[aria-current]::before { width: 36px; }
-.gizmo { margin-top: auto; width: 128px; height: 128px; flex: none; }
-.gizmo text { font: 700 11px "Familjen Grotesk", sans-serif; fill: var(--bg); text-anchor: middle; }
-.kontakt { margin-top: 16px; font-size: .9375rem; }
-.kontakt a { display: block; padding: 4px 0; color: var(--dov); overflow-wrap: anywhere; }
-.kontakt a:hover { color: var(--text); }
+.meny { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px 32px; min-height: 64px; padding: 0 var(--kant); background: var(--svart); border-bottom: 2px solid var(--linje); }
+.namn { font: 400 1.625rem/1 var(--punk); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.meny nav { display: flex; gap: 0 28px; }
+.meny nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; border-block: 3px solid transparent; }
+.meny nav a:hover, .meny nav a[aria-current] { border-bottom-color: var(--rosa); }
+.meny .knapp { min-height: 44px; padding: 0 18px; }
 
-/* Innehåll */
-main { margin-left: var(--meny); padding: 32px 40px 72px; }
-h1 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -.015em; max-width: 22ch; text-wrap: balance; }
-.tom { color: var(--dov); max-width: 60ch; margin-top: 24px; }
-code { background: var(--yta); padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+/* Omslag */
+.omslag { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 48px; align-items: center; min-height: min(calc(100vh - 66px), 860px); padding-block: 40px; overflow: hidden; }
+.omslag::before { content: ""; position: absolute; left: -80px; bottom: -120px; width: 560px; height: 460px; background: radial-gradient(circle, var(--rosa) 0 34%, transparent 36%) 0 0 / 15px 15px; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); opacity: .5; transform: rotate(-12deg); }
+.omslag > * { position: relative; }
+h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
+.klotter { display: block; width: min(100%, 400px); height: 26px; margin: 10px 0 22px; color: var(--rosa); }
+.rubrik { font: 400 clamp(1.375rem, 2.2vw, 1.875rem)/1.22 var(--rubrik); max-width: 24ch; }
+.soker { margin-top: 14px; color: var(--gra); }
+.val { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.rutor { display: flex; gap: 12px; height: clamp(300px, 62vh, 600px); padding-inline: 5%; }
+.rutor button { flex: 1; overflow: hidden; transform: skewX(-7deg); border: 3px solid var(--papper); transition: flex .4s cubic-bezier(.2,.7,.2,1), border-color .2s; }
+.rutor button:nth-child(2) { flex: 1.5; }
+.rutor button:hover, .rutor button:focus-visible { flex: 1.9; border-color: var(--rosa); }
+.rutor img { display: block; width: 145%; max-width: none; height: 100%; margin-left: -22%; object-fit: cover; transform: skewX(7deg); }
 
-.filter { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 24px 0; }
-.filter button { min-height: 40px; color: var(--dov); font-weight: 500; border-bottom: 2px solid transparent; }
-.filter button:hover { color: var(--text); }
-.filter button[aria-pressed=true] { color: var(--text); border-color: var(--accent); }
+/* Galleri */
+.topp { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 32px; }
+.filter { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.filter button { min-height: 44px; font-weight: 600; color: var(--gra); border-bottom: 3px solid transparent; }
+.filter button:hover { color: var(--papper); }
+.filter button[aria-pressed=true] { color: var(--papper); border-color: var(--rosa); }
+.galleri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; grid-auto-flow: dense; }
+.stor { grid-column: span 2; }
+.verk { position: relative; display: block; width: 100%; height: clamp(230px, 27vw, 420px); overflow: hidden; border: 3px solid var(--papper); text-align: left; background: #1c1c20; }
+.verk:hover, .verk:focus-visible { border-color: var(--rosa); }
+.verk > img, .verk > video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.verk:hover > img { transform: scale(1.04); }
+.skylt { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 8px 16px 8px 12px; background: var(--papper); color: var(--svart); font-weight: 700; line-height: 1.25; }
+.verk:hover .skylt { background: var(--rosa); }
+.film::before { content: ""; display: inline-block; margin-right: 9px; border-left: 10px solid; border-block: 6px solid transparent; }
+.saknas { display: grid; place-content: center; height: 100%; padding: 20px; text-align: center; color: var(--gra); overflow-wrap: anywhere; }
+.tom { color: var(--gra); }
 
-.galleri { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px 20px; grid-auto-flow: dense; }
-.verk { width: 100%; text-align: left; display: block; }
-.ruta { display: block; position: relative; height: clamp(220px, 24vw, 340px); background: var(--yta); border-radius: 6px; overflow: hidden; }
-.ruta > img, .ruta > video, .ruta > canvas { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.verk:hover .ruta > * { transform: scale(1.03); }
-.verk .film { position: absolute; left: 12px; bottom: 12px; padding: 3px 10px 3px 8px; border-radius: 4px; background: #101113e0; font-size: .875rem; font-weight: 500; transform: none !important; }
-.film::before { content: ""; display: inline-block; margin-right: 7px; border-left: 9px solid var(--accent); border-block: 5px solid transparent; }
-.saknas { display: grid; place-content: center; height: 100%; padding: 20px; text-align: center; color: var(--dov); overflow-wrap: anywhere; }
-.verk strong { display: block; margin-top: 10px; font-weight: 600; }
-.verk small { font-size: .9375rem; color: var(--dov); }
-@media (min-width: 1000px) { .stor { grid-column: span 2; } }
+/* Skills, som en seriesida på papper */
+.papper { background: var(--papper); color: var(--svart); }
+.papper .ingress { max-width: 56ch; margin-top: 16px; }
+.remsa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 36px 0 64px; }
+.remsa li { position: relative; grid-column: span 2; aspect-ratio: 16/10; border: 3px solid var(--svart); overflow: hidden; }
+.remsa li:nth-child(n+4) { grid-column: span 3; aspect-ratio: 16/8; }
+.remsa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.remsa span { position: absolute; left: 0; top: 0; padding: 5px 14px 6px 10px; background: var(--papper); border: solid var(--svart); border-width: 0 3px 3px 0; font-weight: 700; line-height: 1.3; }
+.remsa li:last-child span { background: var(--rosa); }
+.grupper { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px clamp(32px, 6vw, 96px); }
+.grupper h3 { padding-bottom: 12px; border-bottom: 3px solid; }
+.grupper li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding: 12px 0; border-bottom: 1px solid #0e0e1033; }
+.grupper b { font-size: 1.25rem; }
+.grupper li p { grid-column: 1; color: #4c4a47; }
+.grupper li a { grid-area: 1 / 2; align-self: center; font-weight: 600; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.grupper li a:hover { background: var(--rosa); }
 
-/* Tester */
-.testlista { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
-.testlista button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linje); border-radius: 6px; font-weight: 500; }
-.testlista button:hover { background: var(--yta); }
-.testlista button[aria-pressed=true] { border-color: var(--accent); background: var(--yta); }
-.testinfo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 12px; color: var(--dov); }
-.testinfo p { max-width: 60ch; }
+/* Om mig */
+.om { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px clamp(32px, 6vw, 96px); }
+.om .text p { margin-top: 20px; max-width: 48ch; }
+.om .foto { width: min(100%, 320px); margin-top: 28px; border: 3px solid var(--papper); display: block; }
+.skal li { padding: 24px 0; border-top: 3px solid var(--papper); }
+.skal li:last-child { padding-bottom: 0; }
+.skal h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
+.skal p { margin-top: 8px; max-width: 56ch; }
+.lank { margin-top: 10px; min-height: 32px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lank:hover { color: var(--rosa); }
+
+/* Kontakt */
+.kontakt { background: var(--rosa); color: var(--svart); }
+.kontakt p { margin-top: 14px; font-size: 1.25rem; }
+.epost { display: inline-block; margin-top: 28px; font: 400 clamp(1.375rem, 4.4vw, 3.5rem)/1.15 var(--rubrik); text-decoration-thickness: 4px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+.epost:hover { color: var(--papper); }
+.kontakt .val { align-items: center; }
+.kontakt .knapp { background: var(--svart); color: var(--papper); border-color: var(--svart); }
+.kontakt .knapp:hover { background: var(--papper); color: var(--svart); }
+.kontakt :focus-visible, .papper :focus-visible { outline-color: var(--svart); }
+
+/* Tester och egna sidor */
+.testlista { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 16px; }
+.testlista button { min-height: 44px; padding: 0 18px; border: 2px solid var(--linje); font-weight: 600; }
+.testlista button:hover, .testlista button[aria-pressed=true] { border-color: var(--rosa); }
+.testinfo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 12px; color: var(--gra); }
 .verktyg { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.verktyg button, .verktyg a { color: var(--text); text-decoration: underline; text-decoration-color: var(--linje); text-underline-offset: 5px; }
-.verktyg button:hover, .verktyg a:hover { text-decoration-color: var(--accent); }
-.scen { height: max(420px, calc(100vh - 300px)); display: grid; place-items: center; background: #101113; border: 1px solid var(--linje); border-radius: 6px; overflow: hidden; }
+.verktyg button, .verktyg a { color: var(--papper); text-decoration: underline; text-decoration-color: var(--rosa); text-underline-offset: 5px; }
+.scen { height: max(420px, calc(100vh - 340px)); display: grid; place-items: center; background: #18181b; border: 3px solid var(--papper); }
 .scen iframe, .egen { width: 100%; height: 100%; border: 0; display: block; }
-.egen { height: calc(100vh - 104px); }
-.knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 6px; background: var(--accent); color: #121315; font-weight: 600; text-decoration: none; }
-.knapp:hover { filter: brightness(1.1); }
+.egen { height: calc(100vh - 160px); }
 
-/* Skills */
-.grupp { display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 8px 32px; margin-top: 48px; max-width: 900px; }
-.grupp h2 { font-size: 1.125rem; font-weight: 500; color: var(--dov); padding-top: 10px; }
-.grupp li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; padding: 8px 0 12px; border-bottom: 1px solid var(--linje); }
-.grupp h3 { font-size: 1.625rem; font-weight: 600; line-height: 1.3; }
-.grupp li p { flex-basis: 100%; color: var(--dov); max-width: 60ch; }
-.grupp li a { color: var(--dov); text-decoration-color: var(--accent); text-underline-offset: 5px; }
-.grupp li a:hover { color: var(--text); }
-
-/* Visning i helskärm */
-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: #0e0f11; color: var(--text); }
+/* Visning av ett verk */
 html:has(dialog[open]) { overflow: hidden; }
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--svart); color: var(--papper); }
 dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .duk { min-height: 0; padding: 24px 24px 0; display: grid; place-items: center; }
 .duk > * { max-width: 100%; max-height: 100%; min-height: 0; }
 .duk iframe { width: min(100%, calc((100dvh - 180px) * 16 / 9)); aspect-ratio: 16/9; border: 0; }
 .duk .saknas { height: auto; }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; padding: 16px 24px 24px; }
-.under h2 { font-size: 1.25rem; font-weight: 600; }
-.under p { color: var(--dov); max-width: 70ch; }
+.under h2 { font-size: 1.75rem; }
+.under p { color: var(--gra); max-width: 70ch; }
 .styr { display: flex; gap: 8px; }
-.styr button { min-height: 44px; padding: 0 16px; border: 1px solid var(--linje); border-radius: 6px; }
-.styr button:hover { background: var(--yta); }
+.styr button { min-height: 48px; padding: 0 16px; border: 2px solid var(--papper); font-weight: 600; }
+.styr button:hover { background: var(--rosa); border-color: var(--rosa); color: var(--svart); }
 
-@media (max-width: 800px) {
-  .meny { position: static; width: auto; padding: 20px 20px 8px; border-right: 0; border-bottom: 1px solid var(--linje); }
-  .meny nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 0 22px; }
-  .meny nav a { font-size: 1.0625rem; gap: 8px; }
-  .meny nav a::before, .meny nav a[aria-current]::before { width: 10px; }
-  .meny nav a[aria-current] { box-shadow: inset 0 -2px var(--axel); }
-  .gizmo { display: none; }
-  .kontakt { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 0; }
-  main { margin-left: 0; padding: 28px 20px 56px; }
-  .grupp { grid-template-columns: 1fr; margin-top: 32px; }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 112px; }
+  .meny { flex-wrap: wrap; padding-top: 8px; }
+  .meny nav { order: 3; width: 100%; justify-content: space-between; gap: 0 12px; }
+  .omslag, .grupper, .om { grid-template-columns: minmax(0, 1fr); }
+  .omslag { min-height: 0; padding-block: 36px 48px; }
+  h1 { font-size: clamp(4rem, 21vw, 8rem); }
+  .rutor { height: 270px; gap: 8px; }
+  .galleri { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .verk { height: 46vw; }
+  .stor .verk { height: 56vw; }
+  .remsa { gap: 8px; }
+  .remsa li, .remsa li:nth-child(n+4) { grid-column: span 3; aspect-ratio: 16/11; }
+  .remsa li:last-child { grid-column: span 6; aspect-ratio: 16/9; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 480px) {
+  .verk .skylt { font-size: .9375rem; padding: 5px 10px 5px 8px; }
+  .remsa span { font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
 <header class="meny">
-  <a class="namn" href="#portfolio"></a>
-  <p class="titel"></p>
+  <a class="namn" href="#start"></a>
   <nav aria-label="Huvudmeny"></nav>
-  <svg class="gizmo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
-  <div class="kontakt"></div>
+  <a class="knapp" href="#kontakt">Kontakta mig</a>
 </header>
 <main id="innehall" tabindex="-1">
-  <noscript>Sidan behöver JavaScript för att visa galleriet.</noscript>
+  <noscript>Sidan behöver JavaScript för att visa innehållet.</noscript>
 </main>
 <dialog aria-labelledby="visningstitel">
   <div class="duk"></div>
@@ -179,146 +207,138 @@ function el(tag, attr = {}, ...barn) {
     else if (v === true) e.setAttribute(k, "");
     else if (v !== false && v != null && v !== "") e.setAttribute(k, v);
   }
-  e.append(...barn.filter(b => b != null && b !== false));
+  e.append(...barn.filter(b => b != null && b !== false && b !== ""));
   return e;
 }
 const slug = s => s.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-");
 
 if (typeof INNEHALL === "undefined") {
-  main.append(el("h1", {}, "innehall.js kunde inte läsas"),
-    el("p", { class: "tom" }, "Oftast saknas ett komma eller ett citattecken i det du ändrade senast. Webbläsarens konsol (F12) visar vilken rad det gäller."));
+  main.append(el("section", {}, el("h2", {}, "innehall.js kunde inte läsas"),
+    el("p", {}, "Oftast saknas ett komma eller ett citattecken i det du ändrade senast. Webbläsarens konsol (F12) visar vilken rad det gäller.")));
   throw new Error("innehall.js saknas eller innehåller ett skrivfel");
 }
-
-const C = { verk: [], tester: [], skills: [], sidor: [], lankar: [], ...INNEHALL };
-const FARGER = ["var(--x)", "var(--y)", "var(--z)"];
-const sidor = [
-  { id: "portfolio", namn: "Portfolio", visa: visaPortfolio },
-  { id: "tester", namn: "Tester", visa: visaTester },
-  { id: "skills", namn: "Skills", visa: visaSkills },
-  ...C.sidor.map(s => ({ id: "sida-" + slug(s.namn), namn: s.namn, visa: () => visaEgen(s) })),
-];
+const C = { verk: [], tester: [], skills: [], sidor: [], lankar: [], omslag: [], darfor: [], om: {}, process: {}, ...INNEHALL };
 
 /* ---------- Meny ---------- */
-$(".namn").textContent = C.namn;
-$(".titel").textContent = C.titel;
-sidor.forEach((s, i) => $("nav").append(
-  el("a", { href: "#" + s.id, style: `--axel:${FARGER[i % 3]}` }, s.namn)));
-if (C.epost) $(".kontakt").append(el("a", { href: "mailto:" + C.epost }, C.epost));
-C.lankar.forEach(l => $(".kontakt").append(el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.namn)));
-
-/* ---------- Platshållare: skuggad form ritad i canvas ---------- */
-const FORMER = [
-  (u, v) => { // knut
-    const p = t => [(2 + Math.cos(3 * t)) * Math.cos(2 * t), (2 + Math.cos(3 * t)) * Math.sin(2 * t), 1.3 * Math.sin(3 * t)];
-    const a = p(u), b = p(u + .01), t = norm(sub(b, a)), n = norm(kryss(t, [0, 0, 1])), m = kryss(t, n), r = .55;
-    return a.map((q, i) => (q + r * (Math.cos(v) * n[i] + Math.sin(v) * m[i])) / 3.1);
-  },
-  (u, v) => { // rundad kub
-    const f = w => Math.sign(w) * Math.abs(w) ** .3, w = v / 2 - Math.PI / 2;
-    return [f(Math.cos(w)) * f(Math.cos(u)), f(Math.cos(w)) * f(Math.sin(u)), f(Math.sin(w))].map(q => q * .68);
-  },
-  (u, v) => [(.72 + .32 * Math.cos(v)) * Math.cos(u), (.72 + .32 * Math.cos(v)) * Math.sin(u), .32 * Math.sin(v)], // torus
-  (u, v) => { // vas
-    const h = v / Math.PI - 1, r = .42 + .2 * Math.sin(h * 3 + .6) + .03 * Math.cos(u * 12);
-    return [r * Math.cos(u), r * Math.sin(u), h * .9];
-  },
-  (u, v) => { // vågig sfär
-    const w = v / 2, r = .82 + .09 * Math.sin(5 * u) * Math.sin(w) ** 3 * Math.cos(4 * w);
-    return [r * Math.sin(w) * Math.cos(u), r * Math.sin(w) * Math.sin(u), r * Math.cos(w)];
-  },
+// Delarna på startsidan nås med ett klick. Tester och egna sidor är egna vyer.
+const DELAR = [["portfolio", "Portfolio"], ["skills", "Skills"], ["om-mig", "Om mig"]];
+const VYER = [
+  ...(C.tester.length ? [{ id: "tester", namn: "Tester", visa: visaTester }] : []),
+  ...C.sidor.map(s => ({ id: "sida-" + slug(s.namn), namn: s.namn, visa: () => visaEgen(s) })),
 ];
-function sub(a, b) { return a.map((q, i) => q - b[i]); }
-function kryss(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
-function norm(a) { const l = Math.hypot(...a) || 1; return a.map(q => q / l); }
-
-function platshallare(nr) {
-  const c = el("canvas", { width: 1280, height: 720, role: "img", "aria-label": "Platshållare" });
-  const g = c.getContext("2d"), form = FORMER[nr % FORMER.length];
-  const NU = nr % FORMER.length ? 64 : 180, NV = nr % FORMER.length ? 40 : 20, yaw = .6 + nr, pitch = .5;
-  const bakgrund = g.createRadialGradient(640, 300, 60, 640, 360, 760);
-  bakgrund.addColorStop(0, "#3a3d44"); bakgrund.addColorStop(1, "#1e2024");
-  g.fillStyle = bakgrund; g.fillRect(0, 0, 1280, 720);
-  const vrid = ([x, y, z]) => {
-    const a = x * Math.cos(yaw) - y * Math.sin(yaw), b = x * Math.sin(yaw) + y * Math.cos(yaw);
-    return [a, z * Math.cos(pitch) + b * Math.sin(pitch), z * Math.sin(pitch) - b * Math.cos(pitch)];
-  };
-  const T = 2 * Math.PI, ytor = [], ljus = norm([-.5, .75, .6]);
-  const punkt = (i, j) => vrid(form(i / NU * T, j / NV * T));
-  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
-    const q = [punkt(i, j), punkt(i + 1, j), punkt(i + 1, j + 1), punkt(i, j + 1)];
-    let n = norm(kryss(sub(q[2], q[0]), sub(q[3], q[1])));
-    if (n[2] < 0) n = n.map(w => -w);
-    ytor.push({ q, n, djup: q.reduce((s, p) => s + p[2], 0) });
-  }
-  ytor.sort((a, b) => a.djup - b.djup);
-  for (const { q, n } of ytor) {
-    const d = Math.max(0, n[0] * ljus[0] + n[1] * ljus[1] + n[2] * ljus[2]);
-    const s = 48 + 150 * d + 40 * d ** 12;
-    g.beginPath();
-    q.forEach(p => g.lineTo(640 + p[0] * 300, 360 - p[1] * 300));
-    g.closePath();
-    g.fillStyle = g.strokeStyle = `rgb(${s},${s * .985},${s * .96})`;
-    g.fill(); g.stroke();
-  }
-  return c;
+$(".namn").textContent = C.namn;
+[...DELAR, ...VYER.map(v => [v.id, v.namn])].forEach(([id, namn]) => $("nav").append(el("a", { href: "#" + id }, namn)));
+function markera(id) {
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
 }
 
-/* ---------- Portfolio ---------- */
-const arFilm = v => /\.(mp4|webm|mov|m4v|ogv)$/i.test(v.fil || "") || !!inbaddning(v.fil);
+/* ---------- Medier ---------- */
 function inbaddning(url = "") {
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
   if (yt) return { src: "https://www.youtube-nocookie.com/embed/" + yt[1], bild: `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` };
   const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vm) return { src: "https://player.vimeo.com/video/" + vm[1] };
 }
-function saknas(fil) { return el("span", { class: "saknas" }, "Hittar inte filen ", fil); }
-function bild(src, alt, extra = {}) {
-  return el("img", { src, alt: alt || " ", ...extra, onerror: e => e.target.replaceWith(saknas(src)) });
-}
+const arFilm = v => /\.(mp4|webm|mov|m4v|ogv)$/i.test(v.fil || "") || !!inbaddning(v.fil);
+const saknas = fil => el("span", { class: "saknas" }, fil ? "Hittar inte filen " + fil : "Lägg till en fil i innehall.js");
+const bild = (src, alt, extra = {}) => el("img", { src, alt: alt || " ", ...extra, onerror: e => e.target.replaceWith(saknas(src)) });
 
-function miniatyr(v, nr) {
-  if (!v.fil) return platshallare(nr);
-  if (v.omslag) return bild(v.omslag, v.titel, { loading: "lazy" });
+function miniatyr(v, extra = { loading: "lazy" }) {
+  if (!v.fil) return saknas();
+  if (v.omslag) return bild(v.omslag, v.titel, extra);
   const inb = inbaddning(v.fil);
-  if (inb) return inb.bild ? bild(inb.bild, v.titel, { loading: "lazy" }) : el("span", { class: "saknas" }, v.titel);
+  if (inb) return inb.bild ? bild(inb.bild, v.titel, extra) : el("span", { class: "saknas" }, v.titel);
   if (arFilm(v)) {
-    const f = el("video", { src: v.fil + "#t=0.1", preload: "metadata", loop: true, playsinline: true, onerror: () => f.replaceWith(saknas(v.fil)) });
+    const f = el("video", { src: v.fil + "#t=0.1", preload: "metadata", playsinline: true, onerror: () => f.replaceWith(saknas(v.fil)) });
     f.muted = true;
     return f;
   }
-  return bild(v.fil, v.titel, { loading: "lazy" });
+  return bild(v.fil, v.titel, extra);
 }
 
-let typfilter = "Alla", urval = [];
-function visaPortfolio(del) {
-  const skill = del && C.skills.flatMap(g => g.lista).find(s => slug(s.namn) === del);
-  const galleri = el("div", { class: "galleri" });
-  const knappar = el("div", { class: "filter", role: "group", "aria-label": "Filtrera" });
-  const finnsBada = C.verk.some(arFilm) && C.verk.some(v => !arFilm(v));
-  if (!finnsBada) typfilter = "Alla";
+/* ---------- Startsidan ---------- */
+const verkMedTitel = t => C.verk.find(v => v.titel === t);
+const visaVerk = v => { urval = C.verk; oppna(C.verk.indexOf(v)); };
+let galleriFilter = "Alla", skillFilter = null, urval = [];
 
-  function rita() {
-    urval = C.verk.map((v, nr) => ({ v, nr })).filter(({ v }) =>
-      (typfilter === "Alla" || arFilm(v) === (typfilter === "Filmer")) &&
-      (!skill || (v.skills || []).includes(skill.namn)));
-    galleri.replaceChildren(...urval.map(({ v, nr }, i) => {
-      const mini = miniatyr(v, nr);
-      const spela = p => () => { if (mini.play) p ? mini.play().catch(() => {}) : mini.pause(); };
-      return el("div", { class: v.stor ? "stor" : "" },
-        el("button", { class: "verk", onclick: () => oppna(i), onmouseenter: spela(true), onmouseleave: spela(false) },
-          el("span", { class: "ruta" }, mini, arFilm(v) && el("span", { class: "film" }, "Film")),
-          el("strong", {}, v.titel || "Utan titel"),
-          v.info && el("small", {}, v.info)));
-    }));
-    if (!urval.length) galleri.append(el("p", { class: "tom" }, "Inga verk här ännu."));
-    knappar.replaceChildren(
-      ...(finnsBada ? ["Alla", "Bilder", "Filmer"] : []).map(n =>
-        el("button", { "aria-pressed": String(n === typfilter), onclick: () => { typfilter = n; rita(); } }, n)),
-      ...(skill ? [el("button", { "aria-pressed": "true", onclick: () => location.hash = "portfolio" }, skill.namn + " – visa alla")] : []));
-  }
-  rita();
-  main.append(el("h1", {}, C.rubrik || "Portfolio"), knappar, galleri);
+function visaStart() {
+  const omslag = C.omslag.map(verkMedTitel).filter(Boolean);
+  const klotter = '<svg class="klotter" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C70 5 150 4 236 9c56 3 104 4 158-3-80 8-170 9-262 13 74-3 120-2 172 3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const intro = el("div", {}, el("h1", {}, C.namn));
+  intro.insertAdjacentHTML("beforeend", klotter);
+  intro.append(
+    el("p", { class: "rubrik" }, C.rubrik),
+    C.soker ? el("p", { class: "soker" }, C.soker) : "",
+    el("div", { class: "val" }, el("a", { class: "knapp", href: "#kontakt" }, "Kontakta mig"), el("a", { class: "knapp tyst", href: "#portfolio" }, "Se mina jobb")));
+
+  main.append(
+    el("section", { class: "omslag", id: "start" }, intro,
+      omslag.length > 0 && el("div", { class: "rutor" }, ...omslag.map(v =>
+        el("button", { "aria-label": "Visa " + v.titel, onclick: () => visaVerk(v) }, miniatyr(v, {}))))),
+    el("section", { id: "portfolio" },
+      el("div", { class: "topp" }, el("h2", {}, "Portfolio"), el("div", { class: "filter", role: "group", "aria-label": "Filtrera" })),
+      el("div", { class: "galleri" })),
+    delSkills(), delOm(), delKontakt());
+  ritaGalleri();
+  spana();
+}
+
+function ritaGalleri() {
+  const val = C.verk.filter(v => (galleriFilter === "Alla" || arFilm(v) === (galleriFilter === "Filmer")) &&
+    (!skillFilter || (v.skills || []).includes(skillFilter)));
+  $(".galleri").replaceChildren(...val.map((v, i) => el("div", { class: v.stor && !skillFilter && galleriFilter === "Alla" ? "stor" : "" },
+    el("button", { class: "verk", onclick: () => { urval = val; oppna(i); } }, miniatyr(v),
+      el("span", { class: "skylt" + (arFilm(v) ? " film" : "") }, v.titel || "Utan titel")))));
+  if (!val.length) $(".galleri").append(el("p", { class: "tom" }, "Inga verk här ännu."));
+  $(".filter").replaceChildren(
+    ...["Alla", "Bilder", "Filmer"].map(n => el("button", { "aria-pressed": String(n === galleriFilter && !skillFilter), onclick: () => { galleriFilter = n; skillFilter = null; ritaGalleri(); } }, n)),
+    ...(skillFilter ? [el("button", { "aria-pressed": "true", onclick: () => { skillFilter = null; ritaGalleri(); } }, skillFilter + " ✕")] : []));
+}
+
+function delSkills() {
+  const p = C.process;
+  return el("section", { class: "papper", id: "skills" },
+    el("h2", {}, p.rubrik || "Skills"),
+    p.text && el("p", { class: "ingress" }, p.text),
+    p.steg?.length > 0 && el("ol", { class: "remsa" }, ...p.steg.map(s => el("li", {}, bild(s.bild, s.namn, { loading: "lazy" }), el("span", {}, s.namn)))),
+    el("div", { class: "grupper" }, ...C.skills.map(g => el("div", {}, el("h3", {}, g.grupp), el("ul", {}, ...g.lista.map(s => {
+      const antal = C.verk.filter(v => v.fil && (v.skills || []).includes(s.namn)).length;
+      return el("li", {}, el("b", {}, s.namn), s.text && el("p", {}, s.text),
+        antal > 0 && el("a", { href: "#portfolio", "aria-label": `Visa ${antal} verk med ${s.namn}`, onclick: () => { skillFilter = s.namn; galleriFilter = "Alla"; ritaGalleri(); } }, `Se ${antal} verk`));
+    }))))));
+}
+
+function delOm() {
+  return el("section", { class: "om", id: "om-mig" },
+    el("div", { class: "text" }, el("h2", {}, "Om mig"),
+      C.om.foto && bild(C.om.foto, C.namn, { class: "foto" }),
+      ...(C.om.text || []).map(t => el("p", {}, t))),
+    el("ul", { class: "skal" }, ...C.darfor.map(d => {
+      const v = verkMedTitel(d.verk);
+      return el("li", {}, el("h3", {}, d.titel), el("p", {}, d.text),
+        v && el("button", { class: "lank", onclick: () => visaVerk(v) }, "Se " + v.titel));
+    })));
+}
+
+function delKontakt() {
+  const kopiera = el("button", { class: "knapp", onclick: async () => {
+    try { await navigator.clipboard.writeText(C.epost); kopiera.textContent = "Kopierad"; }
+    catch { kopiera.textContent = "Markera adressen och kopiera"; }
+    setTimeout(() => kopiera.textContent = "Kopiera adressen", 2500);
+  } }, "Kopiera adressen");
+  return el("section", { class: "kontakt", id: "kontakt" },
+    el("h2", {}, C.kontaktrubrik || "Kontakt"), C.kontakttext && el("p", {}, C.kontakttext),
+    C.epost && el("a", { class: "epost", href: "mailto:" + C.epost }, C.epost),
+    el("div", { class: "val" }, C.epost && kopiera,
+      ...C.lankar.filter(l => l.url).map(l => el("a", { class: "knapp", href: l.url, target: "_blank", rel: "noopener" }, l.namn))));
+}
+
+// Markerar i menyn vilken del man läser just nu
+let spanare;
+function spana() {
+  spanare?.disconnect();
+  spanare = new IntersectionObserver(p => p.forEach(e => { if (e.isIntersecting) markera(e.target.id); }), { rootMargin: "-45% 0px -50%" });
+  main.querySelectorAll("section[id]").forEach(s => spanare.observe(s));
 }
 
 /* ---------- Visning av ett verk ---------- */
@@ -326,9 +346,9 @@ const dialog = $("dialog");
 let aktuell = 0;
 function oppna(i) {
   aktuell = (i + urval.length) % urval.length;
-  const { v, nr } = urval[aktuell], inb = inbaddning(v.fil);
+  const v = urval[aktuell], inb = inbaddning(v.fil);
   let media;
-  if (!v.fil) media = platshallare(nr);
+  if (!v.fil) media = saknas();
   else if (inb) media = el("iframe", { src: inb.src, title: v.titel, allow: "autoplay; fullscreen; picture-in-picture", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" });
   else if (arFilm(v)) media = el("video", { src: v.fil, poster: v.omslag, controls: true, autoplay: true, playsinline: true, onerror: () => media.replaceWith(saknas(v.fil)) });
   else media = bild(v.fil, v.titel);
@@ -352,11 +372,6 @@ dialog.addEventListener("close", () => $(".duk").replaceChildren()); // stoppar 
 
 /* ---------- Tester ---------- */
 function visaTester() {
-  main.append(el("h1", {}, "Tester"));
-  if (!C.tester.length) {
-    main.append(el("p", { class: "tom" }, "Inga tester här ännu."));
-    return;
-  }
   const lista = el("div", { class: "testlista", role: "group", "aria-label": "Välj test" });
   const text = el("p"), verktyg = el("div", { class: "verktyg" }), scen = el("div", { class: "scen" });
   const arWebb = t => /(\.html?|\/)([?#].*)?$/i.test(t.fil);
@@ -377,70 +392,32 @@ function visaTester() {
     else scen.replaceChildren(el("button", { class: "knapp", onclick: () => kor(t) }, "Kör " + t.titel));
   }
   C.tester.forEach(t => lista.append(el("button", { onclick: () => valj(t, true) }, t.titel)));
-  main.append(lista, el("div", { class: "testinfo" }, text, verktyg), scen);
+  main.append(el("section", {}, el("h2", {}, "Tester"), lista, el("div", { class: "testinfo" }, text, verktyg), scen));
   valj(C.tester[0], false);
 }
 
-/* ---------- Skills ---------- */
-function visaSkills() {
-  main.append(el("h1", {}, "Skills"));
-  C.skills.forEach(g => main.append(el("section", { class: "grupp" },
-    el("h2", {}, g.grupp),
-    el("ul", {}, ...g.lista.map(s => {
-      // Räknar bara verk som har en riktig fil, inte platshållare.
-      const antal = C.verk.filter(v => v.fil && (v.skills || []).includes(s.namn)).length;
-      return el("li", {}, el("h3", {}, s.namn),
-        antal > 0 && el("a", { href: "#portfolio/" + slug(s.namn) }, `Se ${antal} verk`),
-        s.text && el("p", {}, s.text));
-    })))));
-}
-
 /* ---------- Egna sidor ---------- */
-function visaEgen(s) { main.append(el("iframe", { class: "egen", src: s.fil, title: s.namn })); }
+function visaEgen(s) { main.append(el("section", {}, el("iframe", { class: "egen", src: s.fil, title: s.namn }))); }
 
-/* ---------- Axelkors som vrids mot vald sida ---------- */
-const VYER = [[.45, .35], [-1.1, .35], [.75, .08]];
-let vy = [...VYER[0]], animation;
-function ritaGizmo(aktiv) {
-  const [yaw, pitch] = vy, R = 46;
-  const axlar = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(([x, y, z], i) => {
-    const a = x * Math.cos(yaw) - y * Math.sin(yaw), b = x * Math.sin(yaw) + y * Math.cos(yaw);
-    return { i, sx: a * R, sy: -(z * Math.cos(pitch) + b * Math.sin(pitch)) * R, djup: b };
-  }).sort((p, q) => q.djup - p.djup);
-  $(".gizmo").innerHTML = axlar.map(({ i, sx, sy }) => {
-    const p = i === aktiv;
-    return `<g style="color:${FARGER[i]}" opacity="${p ? 1 : .55}"><line x2="${sx}" y2="${sy}" stroke="currentColor" stroke-width="${p ? 4 : 2.5}"/>` +
-      `<circle cx="${sx}" cy="${sy}" r="${p ? 12 : 9}" fill="currentColor"/><text x="${sx}" y="${sy + 4}">${"XYZ"[i]}</text></g>`;
-  }).join("");
-}
-function vridGizmo(aktiv) {
-  cancelAnimationFrame(animation);
-  const fran = [...vy], till = VYER[aktiv], start = performance.now();
-  const tid = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 600;
-  (function steg(nu) {
-    const t = Math.min(1, Math.max(0, (nu - start) / tid)), k = 1 - (1 - t) ** 3;
-    vy = fran.map((f, i) => f + (till[i] - f) * k);
-    ritaGizmo(aktiv);
-    if (t < 1) animation = requestAnimationFrame(steg);
-  })(start);
-}
-
-/* ---------- Byt sida ---------- */
-let forsta = true;
+/* ---------- Byt vy ---------- */
+let vyNu = null;
 function navigera() {
-  const [id, del] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const id = decodeURIComponent(location.hash.slice(1));
   if (id === "innehall") { main.focus(); return; }
-  const nr = Math.max(0, sidor.findIndex(s => s.id === id)), sida = sidor[nr];
+  const vy = VYER.find(v => v.id === id), ny = vy ? vy.id : "start";
   if (dialog.open) dialog.close();
-  document.documentElement.style.setProperty("--accent", FARGER[nr % 3]);
-  document.querySelectorAll("nav a").forEach((a, i) => i === nr ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = nr ? `${sida.namn} – ${C.namn}` : `${C.namn} – ${C.titel}`;
-  main.replaceChildren();
-  sida.visa(del);
-  vridGizmo(nr % 3);
-  scrollTo(0, 0);
-  if (!forsta) main.focus({ preventScroll: true });
-  forsta = false;
+  if (ny !== vyNu) {
+    const forsta = vyNu === null;
+    vyNu = ny;
+    spanare?.disconnect();
+    main.replaceChildren();
+    vy ? vy.visa() : visaStart();
+    document.title = vy ? `${vy.namn} – ${C.namn}` : `${C.namn} – ${C.titel}`;
+    if (!forsta) main.focus({ preventScroll: true });
+    const mal = !vy && id && document.getElementById(id);
+    mal ? mal.scrollIntoView({ behavior: "instant" }) : scrollTo({ top: 0, behavior: "instant" });
+  }
+  if (vy) markera(vy.id);
 }
 addEventListener("hashchange", navigera);
 navigera();

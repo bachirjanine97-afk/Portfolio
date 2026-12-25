@@ -4,6 +4,10 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 
 | Du vill | Gör så här |
 | --- | --- |
+| Ändra texten om dig | Ändra `rubrik`, `om` och `darfor` |
+| Lägga till LinkedIn eller Instagram | Klistra in länken under `lankar`. Tomma länkar visas inte |
+| Byta bilderna högst upp | Skriv tre verktitlar under `omslag` |
+| Ändra serieremsan | Byt bilder och ord under `process` |
 | Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |
 | Lägga till en film | Ladda upp en `.mp4` i `filmer/`, eller använd en länk till YouTube eller Vimeo |
 | Lägga till ett test | Ladda upp det i `tester/` och lägg till ett block under `tester` |
