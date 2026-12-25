@@ -64,7 +64,7 @@ const INNEHALL = {
   lankar: [
     { namn: "LinkedIn", url: "https://www.linkedin.com/in/bachir-janine/" },
     { namn: "ArtStation", url: "https://www.artstation.com/bachirjv" },
-    { namn: "Instagram", url: "" },
+    { namn: "Instagram", url: "https://www.instagram.com/renderriot.jv/" },
   ],
 
   /* ---------- PORTFOLIO ----------
