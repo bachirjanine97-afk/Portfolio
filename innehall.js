@@ -23,7 +23,7 @@ const INNEHALL = {
 
   // Skriv titlarna precis som i "verk".
   omslag: "Tors hammare",   // den stora bilden högst upp, helst en liggande
-  utvalda: ["Rullskridsko", "Amara Odores", "Latitude Arktis", "After Midnight", "Tors hammare"],   // den första visas störst
+  utvalda: ["Rullskridsko", "Amara Odores", "Latitude Arktis", "After Midnight", "Solglasögon i regn"],   // den första visas störst
 
   om: {
     foto: "bilder/bachir.jpg",
