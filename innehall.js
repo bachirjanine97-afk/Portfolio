@@ -28,7 +28,7 @@ const INNEHALL = {
   om: {
     foto: "bilder/bachir.jpg",
     text: [
-      "Jag heter Bachir och läser 3D-animation och visualisering på Högskolan Väst. Jag gör produkter, rekvisita och reklamfilm.",
+      "Jag heter Bachir och läser Computer Graphics Design – Produktvisualisering på Yrgo. Jag har också en kandidatexamen från Högskolan Väst, där jag läste 3D-animation och visualisering. Jag gör produkter, rekvisita och reklamfilm.",
       "På fritiden är jag gärna kreativ och arbetar med 3D. Oftast för att utveckla mina kunskaper, men också för att det är roligt.",
       "Jag lyssnar på mgk och är ett fan av både Marvel och DC. Punken syns i neonljuset, nörden i runorna på Tors hammare.",
     ],
