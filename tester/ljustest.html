@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ljustest</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101113; color: #ecebe7; font: 16px "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  label { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 12px; align-items: center; }
+  input { accent-color: #93c94a; width: 180px; }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<label>Ljusets riktning <input type="range" min="-180" max="180" value="-40"></label>
+<script>
+const c = document.querySelector("canvas"), g = c.getContext("2d"), reglage = document.querySelector("input");
+const NU = 56, NV = 28, T = Math.PI * 2;
+let yaw = .6, pitch = .9;
+
+function rita() {
+  const s = devicePixelRatio || 1, W = c.width = innerWidth * s, H = c.height = innerHeight * s, R = Math.min(W, H) * .36;
+  const v = reglage.value * Math.PI / 180, ljus = [Math.sin(v) * .8, .6, Math.cos(v) * .8];
+  // Vrider en punkt eller normal. Skärmen: x åt höger, y uppåt, z mot betraktaren.
+  const vrid = (x, y, z) => {
+    const a = x * Math.cos(yaw) - y * Math.sin(yaw), b = x * Math.sin(yaw) + y * Math.cos(yaw);
+    return [a, z * Math.cos(pitch) - b * Math.sin(pitch), z * Math.sin(pitch) + b * Math.cos(pitch)];
+  };
+  const P = (i, j) => {
+    const u = i / NU * T, w = j / NV * T, r = .7 + .3 * Math.cos(w);
+    return vrid(r * Math.cos(u), r * Math.sin(u), .3 * Math.sin(w));
+  };
+  const ytor = [];
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const u = (i + .5) / NU * T, w = (j + .5) / NV * T;
+    const n = vrid(Math.cos(w) * Math.cos(u), Math.cos(w) * Math.sin(u), Math.sin(w));
+    if (n[2] < -.1) continue;
+    const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
+    ytor.push({ q, n, z: q[0][2] + q[2][2] });
+  }
+  ytor.sort((a, b) => a.z - b.z);
+  for (const { q, n } of ytor) {
+    const d = Math.max(0, n[0] * ljus[0] + n[1] * ljus[1] + n[2] * ljus[2]), f = 34 + 165 * d + 45 * d ** 14;
+    g.beginPath();
+    q.forEach(p => g.lineTo(W / 2 + p[0] * R, H / 2 - p[1] * R));
+    g.closePath();
+    g.fillStyle = g.strokeStyle = `rgb(${f},${f * .985},${f * .95})`;
+    g.fill(); g.stroke();
+  }
+}
+c.onpointerdown = e => c.setPointerCapture(e.pointerId);
+c.onpointermove = e => {
+  if (!e.buttons) return;
+  yaw += e.movementX * .01; pitch += e.movementY * .01;
+  rita();
+};
+reglage.oninput = rita;
+addEventListener("resize", rita);
+rita();
+</script>
+</body>
+</html>
