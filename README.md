@@ -1,0 +1,33 @@
+# Portfolio
+
+Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
+
+| Du vill | Gör så här |
+| --- | --- |
+| Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |
+| Lägga till en film | Ladda upp en `.mp4` i `filmer/`, eller använd en länk till YouTube eller Vimeo |
+| Lägga till ett test | Ladda upp det i `tester/` och lägg till ett block under `tester` |
+| Ändra färdigheter | Ändra listan under `skills` |
+| Lägga till en sida | Kopiera `sidor/mall.html`, döp om kopian och lägg till en rad under `sidor` |
+| Byta färger | Ändra överst i `<style>` i `index.html` |
+
+Exempel på ett verk:
+
+```js
+{
+  titel: "Rymdskepp",
+  fil: "bilder/rymdskepp.jpg",
+  info: "Blender, 2026",
+  text: "Slutprojekt i kursen hårdytemodellering.",
+  skills: ["Modellering", "Rendering"],
+},
+```
+
+## Bra att veta
+
+- Filnamn är känsliga för stora och små bokstäver. Undvik mellanslag och å, ä, ö.
+- GitHub tar emot högst 25 MB per fil via webbläsaren. Lägg större filmer på YouTube eller Vimeo.
+- Spara bilder som `.jpg` eller `.webp`, gärna högst 2500 pixlar breda, så laddar sidan snabbt.
+- Tester måste vara webbprogram (HTML/JavaScript, eller export till webben från till exempel Unity) för att köras på sidan. Andra filer får en nedladdningsknapp.
+- Unity: stäng av komprimering under Player Settings → Publishing Settings innan du bygger för webben.
+- Det kan ta någon minut innan en ändring syns.
