@@ -6,6 +6,7 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 | --- | --- |
 | Ändra texten om dig | Ändra `rubrik`, `om` och `darfor` |
 | Lägga till LinkedIn eller Instagram | Klistra in länken under `lankar`. Tomma länkar visas inte |
+| Byta CV | Ersätt `cv-svenska.pdf` och `cv-english.pdf` i `cv/`, med samma filnamn |
 | Byta logga | Ersätt `logga.svg`, `monogram.svg` och `ikon.svg` i `bilder/` |
 | Byta bilden högst upp | Skriv en verktitel under `omslag` |
 | Välja utvalda projekt | Skriv titlarna under `utvalda`. Den första visas störst |

@@ -282,7 +282,7 @@ const EN = HAR_EN && new URLSearchParams(location.search).get("lang") === "en" ?
 const t = (text, byt = {}) => Object.entries(byt).reduce((s, [k, v]) => s.replace(`{${k}}`, v), EN?.ord?.[text] ?? text);
 C.verk = C.verk.map(v => ({ ...v, nyckel: v.titel, id: slug(v.titel || v.fil || "") }));
 if (EN) {
-  for (const k of ["titel", "rubrik", "soker", "kontaktrubrik", "kontakttext"]) if (EN[k]) C[k] = EN[k];
+  for (const k of ["titel", "rubrik", "soker", "kontaktrubrik", "kontakttext", "cv"]) if (EN[k]) C[k] = EN[k];
   if (EN.om) C.om = { ...C.om, text: EN.om };
   C.darfor = C.darfor.map((d, i) => ({ ...d, ...EN.darfor?.[i] }));
   C.process = { ...C.process, ...EN.process };
@@ -411,11 +411,13 @@ function delSkills() {
     }))))));
 }
 
+const cvLank = klass => C.cv && el("a", { class: klass, href: C.cv, target: "_blank", rel: "noopener" }, t("Mitt CV (PDF)"));
+
 function delOm() {
   const logga = C.logga.hel && bild(C.logga.hel, C.logga.text || C.namn, { class: "logga", loading: "lazy" });
   return el("section", { id: "om-mig" },
     el("div", { class: "om" },
-      el("div", { class: "text" }, el("h2", {}, t("Om mig")), ...(C.om.text || []).map(p => el("p", {}, p)), C.om.foto && logga),
+      el("div", { class: "text" }, el("h2", {}, t("Om mig")), ...(C.om.text || []).map(p => el("p", {}, p)), cvLank("lank"), C.om.foto && logga),
       C.om.foto ? bild(C.om.foto, C.namn, { class: "foto", loading: "lazy" }) : logga),
     el("ul", { class: "skal" }, ...C.darfor.map(d => {
       const v = verkMedTitel(d.verk);
@@ -432,7 +434,7 @@ function delKontakt() {
   return el("section", { class: "kontakt", id: "kontakt" },
     el("h2", {}, C.kontaktrubrik || t("Kontakt")), C.kontakttext && el("p", {}, C.kontakttext),
     C.epost && el("a", { class: "epost", href: "mailto:" + C.epost }, C.epost),
-    el("div", { class: "val" }, C.epost && kopiera,
+    el("div", { class: "val" }, C.epost && kopiera, cvLank("knapp"),
       ...C.lankar.filter(l => l.url).map(l => el("a", { class: "knapp", href: l.url, target: "_blank", rel: "noopener" }, l.namn))));
 }
 

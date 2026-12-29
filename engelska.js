@@ -30,6 +30,7 @@ const ENGELSKA = {
   /* ---------- KONTAKT ---------- */
   kontaktrubrik: "Need a 3D artist?",
   kontakttext: "I'm looking for both internships and jobs. Get in touch!",
+  cv: "cv/cv-english.pdf",
 
   /* ---------- PORTFOLIO ---------- */
   verk: {
@@ -77,7 +78,7 @@ const ENGELSKA = {
     "Se hela projektet": "See the full project", "Se {n} verk": "See {n} projects", "Visa {n} verk med {s}": "Show {n} projects with {s}", "Se {s}": "See {s}",
     "← Alla projekt": "← All projects", "Fokus": "Focus", "Tid": "Time", "År": "Year", " och ": " and ",
     "Så gjordes den": "Breakdown", "Föregående": "Previous", "Nästa": "Next", "Öppna bilden i full storlek": "Open the image full size",
-    "Kopiera adressen": "Copy address", "Kopierad": "Copied", "Markera adressen och kopiera": "Select the address and copy",
+    "Mitt CV (PDF)": "My CV (PDF)", "Kopiera adressen": "Copy address", "Kopierad": "Copied", "Markera adressen och kopiera": "Select the address and copy",
     "Välj test": "Choose a test", "Starta om": "Restart", "Helskärm": "Full screen", "Öppna i ny flik": "Open in new tab", "Ladda ner {s}": "Download {s}", "Kör {s}": "Run {s}",
     "Hoppa till innehållet": "Skip to content", "Huvudmeny": "Main menu", "Genvägar": "Shortcuts",
     "Utan titel": "Untitled", "Hittar inte filen {s}": "Cannot find the file {s}",

@@ -60,6 +60,8 @@ const INNEHALL = {
   kontakttext: "Jag söker både LIA och jobb. Hör av er!",
   epost: "bachirjanine97@gmail.com",
 
+  cv: "cv/cv-svenska.pdf",   // det engelska ligger i engelska.js
+
   // Klistra in dina länkar mellan citattecknen. Tomma länkar visas inte.
   lankar: [
     { namn: "LinkedIn", url: "https://www.linkedin.com/in/bachir-janine/" },
