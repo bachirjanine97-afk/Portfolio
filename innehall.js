@@ -307,9 +307,25 @@ const INNEHALL = {
     {
       titel: "Makrolupp",
       fil: "bilder/makrolupp.jpg",
+      typ: "Tävlingsbidrag",
       ar: "2026",
-      text: "Sprängskiss av en makrolupp för mobilkameran.",
-      skills: ["Modellering", "Rendering", "Blender"],
+      text: "Ett objektiv för mobilen som hjälper kameran på riktigt nära håll. Mitt bidrag till tävlingen DailyObjects Reimagine.",
+      skills: ["Modellering", "Texturering", "Animation", "Rendering", "Fusion 360", "Substance 3D Designer", "Blender"],
+      fordjupning: {
+        uppgift: [
+          "Designa ett nytt tillbehör till mobilskalet DailyObjects Stack",
+          "Fästa det med skalets fyra kopplingspunkter eller med MagSafe",
+          "Ha med märkets logga och följa seriens form, färg och material",
+          "Visa hur tillbehöret används",
+        ],
+        steg: [
+          { titel: "Idén", text: "Jag ville göra ett objektiv som är anpassat för mobilen. Luppen fästs med MagSafe och svängs in på plats över kameran." },
+          { titel: "Skalet från CAD", program: "Fusion 360, Blender", text: "Mobilskalet kommer från tävlingens CAD-filer, så att måtten stämmer med det riktiga skalet. Från Fusion 360 exporterade jag det som OBJ och tog in det i Blender." },
+          { titel: "Luppen", program: "Blender", text: "Själva luppen har jag modellerat i Blender, del för del: glastratten, linsen, det räfflade greppet och armen som svänger in över kameran." },
+          { titel: "Materialen", program: "Substance 3D Designer, Blender", text: "Texturerna till mobilskalet och MagSafe-plattan skapade jag i Substance 3D Designer. Resten av materialen gjorde jag i Blender, som det klara glaset och den orange ringen som lyser upp mot det blå." },
+          { titel: "Isärplockningen", program: "Blender", text: "Jag ställde in Blender så att bara delarnas lägen ändras, inte deras storlek. När jag sedan skalade längs Z-axeln gled delarna isär i en rak linje." },
+        ],
+      },
       breakdown: {
         text: "Filmen plockar isär luppen och visar hur delarna sitter ihop.",
         fil: "filmer/makrolupp-breakdown.mp4",

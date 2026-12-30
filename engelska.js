@@ -132,7 +132,23 @@ const ENGELSKA = {
     "Ljussabel": { titel: "Lightsaber", text: "Anakin's lightsaber turns from blue to red." },
     "Holiday Coffee": { text: "Product film for a holiday edition coffee tin." },
     "Kastblad": { titel: "Throwing Blade", text: "A throwing blade slams into a stone surface." },
-    "Makrolupp": { titel: "Macro Loupe", text: "Exploded view of a macro loupe for a phone camera.", breakdown: "The film takes the loupe apart and shows how the parts fit together." },
+    "Makrolupp": { titel: "Macro Loupe", typ: "Competition entry", text: "A lens for your phone that helps the camera at really close range. My entry in the DailyObjects Reimagine competition.",
+      fordjupning: {
+        uppgift: [
+          "Design a new accessory for the DailyObjects Stack phone case",
+          "Attach it using the case's four connection points or MagSafe",
+          "Include the brand's logo and follow the range's shapes, colours and materials",
+          "Show how the accessory is used",
+        ],
+        steg: [
+          { titel: "The idea", text: "I wanted to make a lens designed for a phone. The loupe attaches with MagSafe and swings into place over the camera." },
+          { titel: "The case from CAD", program: "Fusion 360, Blender", text: "The phone case comes from the competition's CAD files, so the measurements match the real case. I exported it from Fusion 360 as OBJ and brought it into Blender." },
+          { titel: "The loupe", program: "Blender", text: "I modelled the loupe itself in Blender, part by part: the glass funnel, the lens, the ridged grip and the arm that swings in over the camera." },
+          { titel: "The materials", program: "Substance 3D Designer, Blender", text: "I created the textures for the phone case and the MagSafe disc in Substance 3D Designer. I made the rest of the materials in Blender, such as the clear glass and the orange ring that stands out against the blue." },
+          { titel: "Taking it apart", program: "Blender", text: "I set Blender to change only the positions of the parts, not their size. When I then scaled along the Z axis, the parts slid apart in a straight line." },
+        ],
+      },
+      breakdown: "The film takes the loupe apart and shows how the parts fit together." },
     "Spår": { titel: "Traces", typ: "School group project", text: "Product image for a campaign for the fictional fashion brand Spår. The glasses, the packaging and the algae are mine. The rest was created by my teammate Robin.",
       fordjupning: {
         uppgift: [
