@@ -273,7 +273,7 @@ const INNEHALL = {
     {
       titel: "Ljustest",
       fil: "tester/ljustest.html",
-      text: "Ett exempel. Dra för att vrida formen och flytta ljuset med reglaget.",
+      text: "Min parfymflaska Amber Enigma i realtid. Dra för att vrida flaskan och flytta ljuset med reglaget.",
     },
   ],
 

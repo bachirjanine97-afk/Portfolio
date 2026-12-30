@@ -55,7 +55,7 @@ const ENGELSKA = {
 
   /* ---------- TESTER ---------- */
   tester: {
-    "Ljustest": { titel: "Light Test", text: "An example. Drag to rotate the shape and move the light with the slider." },
+    "Ljustest": { titel: "Light Test", text: "My perfume bottle Amber Enigma in real time. Drag to rotate the bottle and move the light with the slider." },
   },
 
   /* ---------- SKILLS ---------- */
