@@ -137,8 +137,22 @@ const INNEHALL = {
       fil: "filmer/after-midnight.mp4",
       omslag: "bilder/after-midnight.jpg",
       ar: "2026",
-      text: "Reklamfilm för ett påhittat kaffemärke.",
-      skills: ["Modellering", "Ljussättning", "Animation", "Blender"],
+      text: "Reklamfilm för ett påhittat kaffemärke, inspirerad av mgk:s 27 Club Coffee. Bönorna dansar i takt med ljudet.",
+      skills: ["Modellering", "Ljussättning", "Animation", "Blender", "Photoshop"],
+      fordjupning: {
+        rubrik: "Idén",
+        uppgift: [
+          "Hitta på ett eget kaffemärke med inspiration från 27 Club Coffee",
+          "Göra en reklamfilm med rockkänsla, neonljus och förstärkare",
+          "Få rörelserna att följa ljudet",
+        ],
+        steg: [
+          { titel: "Loggan", program: "Photoshop", text: "Loggan till After Midnight är min egen design, gjord i Photoshop. Den sitter på kaffepåsen i filmen." },
+          { titel: "Scenen", program: "Blender", text: "Allt annat är gjort i Blender: påsen, muggen, förstärkaren, ljusen och neonskylten." },
+          { titel: "Rörelsen", program: "Blender, Geometry Nodes och Rigid Body", text: "Animationen är en blandning av Geometry Nodes och fysiksimulering med Rigid Body." },
+          { titel: "Synkad med ljudet", program: "Blender, Graph Editor", text: "Med funktionen Sound to Samples gjorde jag om ljudet till en animationskurva. Kurvan styr rörelsen, så att den följer ljudet utan att jag behöver sätta varje nyckelbild för hand." },
+        ],
+      },
       breakdown: {
         text: "Scenen byggs upp bit för bit, från tomt rutnät till färdig uppställning.",
         fil: "filmer/after-midnight-breakdown.mp4",

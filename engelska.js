@@ -64,7 +64,22 @@ const ENGELSKA = {
           { titel: "Details and materials", program: "Blender", text: "The pattern on the toe cap, the laces and the seams make the shoe believable up close. Glossy metal against matte leather separates the hard parts from the soft ones." },
         ],
       } },
-    "After Midnight": { text: "Commercial for a fictional coffee brand.", breakdown: "The scene is built piece by piece, from an empty grid to the finished set." },
+    "After Midnight": { text: "Commercial for a fictional coffee brand, inspired by mgk's 27 Club Coffee. The beans dance to the sound.",
+      fordjupning: {
+        rubrik: "The idea",
+        uppgift: [
+          "Invent a coffee brand of my own, inspired by 27 Club Coffee",
+          "Make a commercial with a rock feel, neon light and an amplifier",
+          "Make the motion follow the sound",
+        ],
+        steg: [
+          { titel: "The logo", program: "Photoshop", text: "The After Midnight logo is my own design, made in Photoshop. It sits on the coffee bag in the film." },
+          { titel: "The scene", program: "Blender", text: "Everything else is made in Blender: the bag, the mug, the amplifier, the candles and the neon sign." },
+          { titel: "The motion", program: "Blender, Geometry Nodes and Rigid Body", text: "The animation is a mix of Geometry Nodes and Rigid Body physics simulation." },
+          { titel: "Synced to the sound", program: "Blender, Graph Editor", text: "I used Sound to Samples to turn the audio into an animation curve. The curve drives the motion, so it follows the sound without me setting every keyframe by hand." },
+        ],
+      },
+      breakdown: "The scene is built piece by piece, from an empty grid to the finished set." },
     "Latitude Arktis": { typ: "Personal project", text: "Commercial for a drink with ice and pomegranate. Part of my series of spec ads on social media. A personal project with no connection to the brand.",
       fordjupning: {
         rubrik: "The idea",
