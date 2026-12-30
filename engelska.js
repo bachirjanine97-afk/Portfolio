@@ -48,9 +48,37 @@ const ENGELSKA = {
           { titel: "The sand", program: "Blender, Geometry Nodes", text: "The golden sand sweeping past the bottle is a simulation I built with Geometry Nodes." },
         ],
       } },
-    "Rullskridsko": { titel: "Roller Skate", typ: "School project", text: "From CAD and sculpting to finished model. The shoe is inspired by Adidas. A school project with no connection to the brand." },
+    "Rullskridsko": { titel: "Roller Skate", typ: "School project", text: "A roller skate made as realistic as possible, from CAD and sculpting to finished model. The shoe is based on the Adidas Originals Superstar II. A school project with no connection to the brand.",
+      fordjupning: {
+        uppgift: [
+          "Model roller skates with metal parts in CAD",
+          "Build the shoe with subdivision modelling",
+          "Sculpt the soft parts",
+          "Create fine surface detail procedurally",
+          "Collect references in PureRef and combine the best of them into one model",
+        ],
+        steg: [
+          { titel: "References and preview", program: "PureRef, Blender", text: "I started by collecting references and building a simple preview of the whole scene with the camera in place. It shows the big picture early, and a client can give feedback before the details are made." },
+          { titel: "Hard surfaces", program: "Fusion 360", text: "The plate, wheels and trucks are modelled in CAD, where exact measurements and clean edges matter." },
+          { titel: "The shoe", program: "Blender", text: "The shoe is built in Blender. I started with the shape in polygons, then sculpted the soft parts so it feels like a real shoe." },
+          { titel: "Details and materials", program: "Blender", text: "The pattern on the toe cap, the laces and the seams make the shoe believable up close. Glossy metal against matte leather separates the hard parts from the soft ones." },
+        ],
+      } },
     "After Midnight": { text: "Commercial for a fictional coffee brand.", breakdown: "The scene is built piece by piece, from an empty grid to the finished set." },
-    "Latitude Arktis": { typ: "Personal project", text: "Commercial for a drink with ice and pomegranate." },
+    "Latitude Arktis": { typ: "Personal project", text: "Commercial for a drink with ice and pomegranate. Part of my series of spec ads on social media. A personal project with no connection to the brand.",
+      fordjupning: {
+        rubrik: "The idea",
+        uppgift: [
+          "Make a spec ad for a real product",
+          "Recreate the can in 3D from my own photos",
+          "Make ice and pomegranate seeds fall in a natural way",
+        ],
+        steg: [
+          { titel: "The can", program: "Blender", text: "The can is modelled in Blender from the real product." },
+          { titel: "The label", program: "Photos, Google Gemini", text: "I photographed the can from several angles. I then had Google Gemini combine the photos into one continuous texture, which I applied to the model." },
+          { titel: "The motion", program: "Blender, Rigid Body", text: "The animation is based on a Rigid Body physics simulation. The objects fall, collide and bounce as they would in real life." },
+        ],
+      } },
     "Tors hammare": { titel: "Thor's Hammer", typ: "School project, fan art", text: "The hammer Mjölnir in a storm of lightning and rain. A school project in digital texturing, where the goal was a model with accurate proportions, custom textures and smart UV mapping.",
       fordjupning: {
         uppgift: [

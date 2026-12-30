@@ -83,6 +83,7 @@ const INNEHALL = {
        omslag  stillbild till en film, t.ex. "bilder/omslag.jpg"
        breakdown  hur verket gjordes: text, fil + omslag och steg (se Borrmaskin)
        fordjupning  uppgiften i punkter och hur du löste den (se Tors hammare)
+                    "rubrik" byter ut ordet Uppgiften (se Latitude Arktis)
                                                                          */
   verk: [
     {
@@ -113,8 +114,23 @@ const INNEHALL = {
       omslag: "bilder/rullskridsko.jpg",
       typ: "Skolprojekt",
       ar: "2026",
-      text: "Från CAD och skulptering till färdig modell. Skon är inspirerad av Adidas. Ett skolprojekt utan koppling till varumärket.",
-      skills: ["Modellering", "Texturering", "Animation"],
+      text: "En så realistisk rullskridsko som möjligt, från CAD och skulptering till färdig modell. Förlagan till skon är Adidas Originals Superstar II. Ett skolprojekt utan koppling till varumärket.",
+      skills: ["Modellering", "Texturering", "Animation", "Fusion 360", "Blender"],
+      fordjupning: {
+        uppgift: [
+          "Modellera rullskridskor med metalldelar i CAD",
+          "Bygga skon med subdivision-modellering",
+          "Skulptera de mjuka delarna",
+          "Skapa fina ytdetaljer procedurellt",
+          "Samla referenser i PureRef och sätta ihop det bästa från dem till en modell",
+        ],
+        steg: [
+          { titel: "Referenser och preview", program: "PureRef, Blender", text: "Först samlade jag referenser och byggde en enkel preview av hela scenen med kameran på plats. Då syns helheten tidigt, och en kund kan säga sitt innan detaljerna är gjorda." },
+          { titel: "Hårda ytor", program: "Fusion 360", text: "Plattan, hjulen och hjulupphängningen är modellerade i CAD. Där behövs exakta mått och rena kanter." },
+          { titel: "Skon", program: "Blender", text: "Skon är byggd i Blender. Först kom formen med polygoner, sedan skulpterade jag det mjuka så att den känns som en riktig sko." },
+          { titel: "Detaljer och material", program: "Blender", text: "Tåhättans mönster, snörena och sömmarna gör skon trovärdig på nära håll. Blank metall mot matt läder skiljer de hårda delarna från de mjuka." },
+        ],
+      },
     },
     {
       titel: "After Midnight",
@@ -135,8 +151,21 @@ const INNEHALL = {
       omslag: "bilder/latitude.jpg",
       typ: "Eget projekt",
       ar: "2026",
-      text: "Reklamfilm för en dryck med is och granatäpple.",
+      text: "Reklamfilm för en dryck med is och granatäpple. En del av min serie med påhittad reklam i sociala medier. Ett eget projekt utan koppling till varumärket.",
       skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Blender"],
+      fordjupning: {
+        rubrik: "Idén",
+        uppgift: [
+          "Göra påhittad reklam för en riktig produkt",
+          "Återskapa burken i 3D från mina egna foton",
+          "Låta is och granatäpplekärnor falla på ett naturligt sätt",
+        ],
+        steg: [
+          { titel: "Burken", program: "Blender", text: "Burken är modellerad i Blender efter den riktiga förlagan." },
+          { titel: "Etiketten", program: "Foto, Google Gemini", text: "Jag fotade burken från flera håll. Sedan lät jag Google Gemini sätta ihop fotona till en sammanhängande textur, som jag lade på modellen." },
+          { titel: "Rörelsen", program: "Blender, Rigid Body", text: "Animationen bygger på fysiksimulering med Rigid Body. Föremålen faller, krockar och studsar som de skulle göra i verkligheten." },
+        ],
+      },
     },
     {
       titel: "Tors hammare",

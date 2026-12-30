@@ -488,9 +488,9 @@ function visaProjekt(v) {
 }
 
 // Uppgiften i punkter och hur den löstes, steg för steg
-function delFordjupning({ uppgift = [], steg = [] }) {
+function delFordjupning({ rubrik, uppgift = [], steg = [] }) {
   return el("section", { class: "fordjupning" },
-    uppgift.length > 0 && el("div", {}, el("h2", {}, t("Uppgiften")), el("ul", { class: "uppgift" }, ...uppgift.map(u => el("li", {}, u)))),
+    uppgift.length > 0 && el("div", {}, el("h2", {}, rubrik || t("Uppgiften")), el("ul", { class: "uppgift" }, ...uppgift.map(u => el("li", {}, u)))),
     steg.length > 0 && el("div", {}, el("h2", {}, t("Så löste jag den")), el("ol", { class: "losning" },
       ...steg.map(s => el("li", {}, el("h3", {}, s.titel), s.program && el("small", {}, s.program), el("p", {}, s.text))))));
 }
