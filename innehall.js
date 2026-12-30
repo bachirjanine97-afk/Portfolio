@@ -82,6 +82,7 @@ const INNEHALL = {
        skills  färdigheter och program du använde (samma namn som under SKILLS)
        omslag  stillbild till en film, t.ex. "bilder/omslag.jpg"
        breakdown  hur verket gjordes: text, fil + omslag och steg (se Borrmaskin)
+       fordjupning  uppgiften i punkter och hur du löste den (se Tors hammare)
                                                                          */
   verk: [
     {
@@ -130,8 +131,23 @@ const INNEHALL = {
       omslag: "bilder/hammare.jpg",
       typ: "Skolprojekt, fan art",
       ar: "2026",
-      text: "Hammaren Mjölner i ett oväder med blixtar och regn.",
-      skills: ["Modellering", "Texturering", "Animation"],
+      text: "Hammaren Mjölner i ett oväder med blixtar och regn. Ett skolprojekt i digital texturering, där målet var en modell med rätt proportioner, egna texturer och smart UV-mappning.",
+      skills: ["Modellering", "Texturering", "Animation", "Fusion 360", "Blender", "Substance 3D Designer"],
+      fordjupning: {
+        uppgift: [
+          "Följa referenser och behålla rätt proportioner",
+          "Modellera med polygoner",
+          "UV-mappa och bygga material så att texturerna kan upprepas effektivt",
+          "Skapa dekaler som egen geometri med alfamappar",
+          "Använda egna, sömlösa texturer på så stor del av modellen som möjligt",
+        ],
+        steg: [
+          { titel: "Form och proportioner", program: "Fusion 360", text: "Jag byggde grundformen i CAD efter referenserna, så att proportionerna stämde innan jag gick vidare till detaljerna." },
+          { titel: "Polygoner och UV", program: "Blender", text: "Själva hammarhuvudet består av bara 428 trianglar. Runorna är modellerade för sig, så att de fångar ljuset på riktigt. Sedan UV-mappade jag delarna så att texturerna kan upprepas över ytan." },
+          { titel: "Egna texturer", program: "Substance 3D Designer", text: "Texturerna är sömlösa och gjorda från grunden. De upprepas 2 gånger på huvudet och 15 gånger på handtaget. Ytan håller sig skarp på nära håll utan att texturerna behöver vara enorma." },
+          { titel: "Dekaler", program: "Substance 3D Designer och Blender", text: "Triquetran på huvudet och mönstren på ovansidan och undersidan är egna ytor med alfamappar. De ligger ovanpå metallen, så att samma grundtextur kan användas överallt." },
+        ],
+      },
     },
     {
       titel: "Hawas Ice",
@@ -309,6 +325,7 @@ const INNEHALL = {
       lista: [
         { namn: "Blender", text: "" },
         { namn: "Maya", text: "" },
+        { namn: "Fusion 360", text: "" },
         { namn: "Unreal Engine", text: "" },
         { namn: "Substance 3D Painter", text: "" },
         { namn: "Substance 3D Designer", text: "" },

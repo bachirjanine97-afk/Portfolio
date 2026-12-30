@@ -16,6 +16,7 @@ Webbsida för GitHub Pages. Allt innehåll styrs från **`innehall.js`**.
 | Lägga till en bild | Ladda upp filen i `bilder/` och lägg till ett block under `verk` |
 | Lägga till en film | Ladda upp en `.mp4` i `filmer/`, eller använd en länk till YouTube eller Vimeo |
 | Visa hur ett verk gjordes | Lägg till `breakdown` i verket, med `text`, `fil` och `omslag`. Se After Midnight i `innehall.js` |
+| Förklara ett projekt utförligare | Lägg till `fordjupning` i verket, med `uppgift` och `steg`. Se Tors hammare i `innehall.js` |
 | Ändra den engelska versionen | Ändra texterna i `engelska.js`. Saknas en översättning visas svenskan |
 | Lägga till ett test | Ladda upp det i `tester/` och lägg till ett block under `tester` |
 | Ändra färdigheter | Ändra listan under `skills` |

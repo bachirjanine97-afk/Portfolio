@@ -181,6 +181,14 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 .fakta dl div { display: grid; grid-template-columns: 96px 1fr; padding: 10px 0; border-top: 2px solid var(--linje); }
 .fakta dt { color: var(--gra); }
 .fakta dd { margin: 0; font-weight: 600; }
+.fordjupning { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 56px clamp(32px, 6vw, 96px); padding-top: 0; }
+.fordjupning h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.uppgift { margin-top: 20px; }
+.uppgift li { padding: 12px 0 12px 28px; border-top: 2px solid var(--linje); position: relative; }
+.uppgift li::before { content: ""; position: absolute; left: 0; top: 1.3em; width: 14px; height: 4px; background: var(--rosa); }
+.losning { display: grid; gap: 28px; margin-top: 24px; }
+.losning small { display: block; margin-top: 2px; font-size: 1rem; color: var(--gra); }
+.losning p { margin-top: 8px; max-width: 58ch; }
 .grannar { display: grid; grid-template-columns: 1fr 1fr; border-block: 3px solid var(--papper); }
 .granne { position: relative; height: 220px; overflow: hidden; color: var(--papper); text-decoration: none; }
 .granne + .granne { border-left: 3px solid var(--papper); text-align: right; }
@@ -193,7 +201,7 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
   html { scroll-padding-top: 112px; }
   .meny { flex-wrap: wrap; padding-top: 8px; }
   .meny nav { order: 3; width: 100%; justify-content: space-between; gap: 0 12px; }
-  .grupper, .om, .fakta { grid-template-columns: minmax(0, 1fr); }
+  .grupper, .om, .fakta, .fordjupning { grid-template-columns: minmax(0, 1fr); }
   .omslag { height: calc(100svh - 190px); min-height: 520px; padding-block: 0 28px; }
   .fond { width: 100%; }
   .fond::after { background: linear-gradient(0deg, var(--svart) 12%, #0e0e10cc 45%, transparent 75%); }
@@ -472,10 +480,19 @@ function visaProjekt(v) {
       el("div", { class: "visning" }, media),
       el("div", { class: "fakta" }, el("p", {}, v.text || ""),
         el("dl", {}, ...fakta.map(([a, b]) => el("div", {}, el("dt", {}, a), el("dd", {}, b)))))),
+    v.fordjupning ? delFordjupning(v.fordjupning) : "",
     v.breakdown ? delBreakdown(v) : "",
     C.process.verk === v.nyckel && C.process.steg?.length ? el("section", { class: "papper" }, el("h2", {}, C.process.rubrik), remsa(C.process.steg)) : "",
     antal > 1 ? el("nav", { class: "grannar", "aria-label": t("Fler projekt") }, granne(-1, t("Föregående")), granne(1, t("Nästa"))) : "",
     delKontakt());
+}
+
+// Uppgiften i punkter och hur den löstes, steg för steg
+function delFordjupning({ uppgift = [], steg = [] }) {
+  return el("section", { class: "fordjupning" },
+    uppgift.length > 0 && el("div", {}, el("h2", {}, t("Uppgiften")), el("ul", { class: "uppgift" }, ...uppgift.map(u => el("li", {}, u)))),
+    steg.length > 0 && el("div", {}, el("h2", {}, t("Så löste jag den")), el("ol", { class: "losning" },
+      ...steg.map(s => el("li", {}, el("h3", {}, s.titel), s.program && el("small", {}, s.program), el("p", {}, s.text))))));
 }
 
 // Hur verket gjordes: en film, några steg eller både och
