@@ -218,9 +218,23 @@ const INNEHALL = {
       titel: "Solglasögon i regn",
       fil: "filmer/solglasogon.mp4",
       omslag: "bilder/solglasogon.jpg",
+      typ: "Skolprojekt",
       ar: "2026",
-      text: "Produktfilm med vattendroppar på glas och metall.",
-      skills: ["Texturering", "Ljussättning", "Animation"],
+      text: "Testanimation med solglasögon i regn. Glasögonen hör till skolprojektet Spår, en kampanj för ett påhittat modemärke.",
+      skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Blender", "Substance 3D Painter"],
+      fordjupning: {
+        uppgift: [
+          "Ta fram en produktkollektion till modemärket Spår",
+          "Visa produkterna på en kampanjsida, med både översikt och detaljer",
+          "Ge märket en modern känsla av teknik, hållbarhet och framtid",
+          "Göra bilder som ser ut som riktiga fotografier",
+        ],
+        steg: [
+          { titel: "Glasögonen", program: "Blender", text: "Jag modellerade glasögonen i Blender, med ett stort böjt glas och tunna skalmar." },
+          { titel: "Materialen", program: "Substance 3D Painter", text: "Texturerna är gjorda i Substance 3D Painter. Det orange glaset står ut mot den mörka miljön och drar blicken till produkten." },
+          { titel: "Regnet", program: "Blender, partikelsystem", text: "Regnet är gjort med Blenders partikelsystem. I filmen testade jag hur produkten ser ut i rörelse och i en miljö där den används." },
+        ],
+      },
     },
     {
       titel: "The Flash",

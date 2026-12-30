@@ -111,7 +111,20 @@ const ENGELSKA = {
         ],
       } },
     "Hawas Ice": { typ: "Personal project", text: "Product film where the perfume bottle is built up from glittering particles." },
-    "Solglasögon i regn": { titel: "Sunglasses in the Rain", text: "Product film with water droplets on glass and metal." },
+    "Solglasögon i regn": { titel: "Sunglasses in the Rain", typ: "School project", text: "Test animation of sunglasses in the rain. The glasses belong to the school project Traces (Spår), a campaign for a fictional fashion brand.",
+      fordjupning: {
+        uppgift: [
+          "Create a product collection for the fashion brand Spår",
+          "Present the products on a campaign page, both as an overview and in detail",
+          "Give the brand a modern feel of technology, sustainability and the future",
+          "Make images that look like real photographs",
+        ],
+        steg: [
+          { titel: "The glasses", program: "Blender", text: "I modelled the glasses in Blender, with one large curved lens and slim temples." },
+          { titel: "The materials", program: "Substance 3D Painter", text: "The textures are made in Substance 3D Painter. The orange lens stands out against the dark setting and draws the eye to the product." },
+          { titel: "The rain", program: "Blender, particle system", text: "The rain is made with Blender's particle system. The film let me test how the product looks in motion, in a setting where it would be used." },
+        ],
+      } },
     "The Flash": { text: "The emblem charges up and ignites." },
     "Kryptonit": { titel: "Kryptonite", text: "A box from Luthor Corp opens. Superman should stay away." },
     "Höstgungan": { titel: "The Autumn Swing", typ: "Environment", text: "A swing beneath autumn trees at sunset." },
