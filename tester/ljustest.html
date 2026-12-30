@@ -5,61 +5,178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ljustest</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #18181b; color: #f3f0e9; font: 16px "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #0e0e10; color: #f3f0e9; font: 16px "Segoe UI", system-ui, sans-serif; overflow: hidden; }
   canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
   canvas:active { cursor: grabbing; }
-  label { position: absolute; left: 20px; bottom: 20px; display: flex; gap: 12px; align-items: center; }
-  input { accent-color: #ff3d8b; width: 180px; }
+  canvas:focus-visible, input:focus-visible { outline: 3px solid #ff3d8b; outline-offset: -3px; }
+  label { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; max-width: calc(100% - 32px); box-sizing: border-box; padding: 8px 14px; background: #0e0e10cc; }
+  input { accent-color: #ff3d8b; width: 200px; height: 28px; margin: 0; }
+  #besked { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; pointer-events: none; }
+  @media (max-width: 600px) {
+    body { display: flex; flex-direction: column; }
+    canvas { flex: 1; min-height: 0; }
+    label { position: static; max-width: none; background: #0e0e10; }
+    input { flex: 1; min-width: 140px; }
+  }
 </style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
-<canvas></canvas>
-<label><span>Ljusets riktning</span> <input type="range" min="-180" max="180" value="-40"></label>
-<script>
-if (/lang=en/.test(location.search)) { document.documentElement.lang = "en"; document.title = "Light Test"; document.querySelector("span").textContent = "Light direction"; }
-const c = document.querySelector("canvas"), g = c.getContext("2d"), reglage = document.querySelector("input");
-const NU = 56, NV = 28, T = Math.PI * 2;
-let yaw = .6, pitch = .9;
+<canvas tabindex="0" role="img"></canvas>
+<label><span id="namn"></span> <input type="range" min="-180" max="180" value="-150"></label>
+<p id="besked" role="status"></p>
+<script type="module">
+const EN = /lang=en/.test(location.search);
+const T = EN
+  ? { titel: "Light Test", ljus: "Light direction", laddar: "Loading the bottle…", fel: "The bottle could not be loaded. Check your connection and try again.", bild: "Amber Enigma perfume bottle in 3D. Drag or use the arrow keys to rotate.", fram: "front", bak: "back", v: "left", h: "right" }
+  : { titel: "Ljustest", ljus: "Ljusets riktning", laddar: "Laddar flaskan…", fel: "Flaskan kunde inte laddas. Kontrollera anslutningen och försök igen.", bild: "Parfymflaskan Amber Enigma i 3D. Dra eller använd piltangenterna för att vrida.", fram: "framifrån", bak: "bakifrån", v: "från vänster", h: "från höger" };
+const duk = document.querySelector("canvas"), reglage = document.querySelector("input"), besked = document.querySelector("#besked");
+document.documentElement.lang = EN ? "en" : "sv";
+document.title = T.titel;
+document.querySelector("#namn").textContent = T.ljus;
+duk.setAttribute("aria-label", T.bild);
+besked.textContent = T.laddar;
 
-function rita() {
-  const s = devicePixelRatio || 1, W = c.width = innerWidth * s, H = c.height = innerHeight * s, R = Math.min(W, H) * .36;
-  const v = reglage.value * Math.PI / 180, ljus = [Math.sin(v) * .8, .6, Math.cos(v) * .8];
-  // Vrider en punkt eller normal. Skärmen: x åt höger, y uppåt, z mot betraktaren.
-  const vrid = (x, y, z) => {
-    const a = x * Math.cos(yaw) - y * Math.sin(yaw), b = x * Math.sin(yaw) + y * Math.cos(yaw);
-    return [a, z * Math.cos(pitch) - b * Math.sin(pitch), z * Math.sin(pitch) + b * Math.cos(pitch)];
+// Bakgrundens sken. Används av fonden, golvets spegling och ljuset genom vätskan.
+const SKEN = `
+  uniform vec2 mitt; uniform float bild, styrka;
+  vec3 sken(vec2 p) {
+    vec2 q = (p - mitt) * vec2(bild, 1.); float r = dot(q, q);
+    return styrka * (vec3(1.1, .56, .2) * exp(-r * 4.) + vec3(.62, .17, .008) * exp(-r * .9)) + vec3(.014, .005, .002);
+  }`;
+const SLUT = `
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>`;
+
+async function starta() {
+  const THREE = await import("three");
+  const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import("three/addons/loaders/GLTFLoader.js"), import("three/addons/loaders/DRACOLoader.js")]);
+  const draco = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/");
+  const { scene: flaska } = await new GLTFLoader().setDRACOLoader(draco).loadAsync("amber-enigma.glb");
+  draco.dispose();
+
+  const rit = new THREE.WebGLRenderer({ canvas: duk, antialias: true });
+  rit.toneMapping = THREE.ACESFilmicToneMapping;
+  const scen = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(22, 1, 1, 200);
+  const gemensamt = { mitt: { value: new THREE.Vector2() }, bild: { value: 1 }, styrka: { value: 1 }, ljus: { value: new THREE.Vector2() }, horisont: { value: 0 } };
+
+  // Fond som alltid fyller bilden
+  const fond = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: gemensamt, depthWrite: false, depthTest: false,
+    vertexShader: `varying vec2 p; void main() { p = position.xy; gl_Position = vec4(p, 1., 1.); }`,
+    fragmentShader: SKEN + `varying vec2 p; void main() { gl_FragColor = vec4(sken(p), 1.);` + SLUT + `}`,
+  }));
+  fond.frustumCulled = false; fond.renderOrder = -2;
+
+  // Golv: speglar fonden och tar emot flaskans skugga och bärnstensljus
+  const golv = new THREE.Mesh(new THREE.PlaneGeometry(160, 60).rotateX(-Math.PI / 2).translate(0, 0, 12), new THREE.ShaderMaterial({
+    uniforms: gemensamt,
+    vertexShader: `varying vec2 g; varying vec4 k; void main() { g = position.xz; k = gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: SKEN + `
+      uniform vec2 ljus; uniform float horisont; varying vec2 g; varying vec4 k;
+      float inom(float x, float b, float m) { return smoothstep(b + m, b - m, abs(x)); }
+      void main() {
+        vec2 p = k.xy / k.w;
+        vec3 f = sken(vec2(p.x, 2. * horisont - p.y)) * .26;
+        float bort = dot(g, -ljus), sida = g.x * ljus.y - g.y * ljus.x, mjuk = .5 + max(bort, 0.) * .09;
+        f += vec3(.045, .018, .006) * exp(-dot(g - ljus * 5., g - ljus * 5.) * .006);
+        float glas = inom(sida, 2.4 + bort * .02, mjuk) * smoothstep(-.5, 1., bort) * smoothstep(12.5, 9., bort);
+        float kork = inom(sida, 1.35, mjuk) * smoothstep(9.5, 11., bort) * smoothstep(17.5, 14.5, bort);
+        f *= 1. - .55 * glas - .75 * kork;
+        // Vätskan samlar ljuset i en varm strimma
+        f += vec3(.95, .26, .015) * inom(sida, .9, mjuk * 1.5) * smoothstep(1., 3.5, bort) * exp(-max(bort - 3., 0.) * .28) * .8;
+        f *= 1. - .85 * smoothstep(3.6, 2.2, length(g));
+        gl_FragColor = vec4(f, 1.);` + SLUT + `}`,
+  }));
+  scen.add(fond, golv, flaska);
+
+  // Studioljus som speglas i glas och kork
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(.035, .024, .016);
+  const lampa = (grader, avst, y, b, h, styrka, farg = [1, .86, .7]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(...farg).multiplyScalar(styrka), side: THREE.DoubleSide }));
+    const v = grader * Math.PI / 180;
+    m.position.set(Math.sin(v) * avst, y, Math.cos(v) * avst); m.lookAt(0, 0, 0); studio.add(m);
   };
-  const P = (i, j) => {
-    const u = i / NU * T, w = j / NV * T, r = .7 + .3 * Math.cos(w);
-    return vrid(r * Math.cos(u), r * Math.sin(u), .3 * Math.sin(w));
+  lampa(0, 10, 3, 5, 12, 16);
+  lampa(105, 10, 1, 1.6, 14, 7, [1, .74, .48]);
+  lampa(-105, 10, 1, 1.6, 14, 7);
+  lampa(0, .01, 10, 8, 8, 1.5);
+  const pmrem = new THREE.PMREMGenerator(rit);
+  scen.environment = pmrem.fromScene(studio, 0, .1, 100).texture;
+  pmrem.dispose();
+  const sol = new THREE.DirectionalLight(0xffdcb4, 2.5);
+  scen.add(sol);
+
+  // Material. Färgerna i glas och vätska kommer från Blender-filen.
+  const RAMP = [[0, 1, .06, .006], [.2, 1, .2, .03], [.36, 1, .55, .2], [.62, 1, .82, .55], [.92, 1, .98, .96], [9, 1, .98, .96]];
+  const material = {
+    Glas(m) {
+      const y = m.geometry.attributes.position, farg = new Float32Array(y.count * 3);
+      for (let i = 0; i < y.count; i++) {
+        const h = Math.max(0, y.getY(i) / 7.6), n = RAMP.findIndex(r => r[0] > h), a = RAMP[n - 1], b = RAMP[n], t = (h - a[0]) / (b[0] - a[0]);
+        for (let k = 0; k < 3; k++) farg[i * 3 + k] = Math.sqrt(a[k + 1] + (b[k + 1] - a[k + 1]) * t); // roten ur: ljuset går genom två glasväggar
+      }
+      m.geometry.setAttribute("color", new THREE.BufferAttribute(farg, 3));
+      return new THREE.MeshPhysicalMaterial({ vertexColors: true, transmission: 1, roughness: 0, ior: 1.5, thickness: .8, side: THREE.DoubleSide });
+    },
+    // three.js visar inte genomskinligt bakom genomskinligt, så vätskan räknar själv ut ljuset som tar sig igenom
+    Vatska: () => new THREE.ShaderMaterial({
+      uniforms: gemensamt, side: THREE.DoubleSide,
+      vertexShader: `varying vec3 n, v; varying vec4 k; void main() { vec4 q = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; v = -q.xyz; k = gl_Position = projectionMatrix * q; }`,
+      fragmentShader: SKEN + `varying vec3 n, v; varying vec4 k; void main() {
+        vec3 N = normalize(n), V = normalize(v); if (dot(N, V) < 0.) N = -N; float d = dot(N, V), vag = 1. + 5. * d;
+        vec3 ut = exp(-vec3(.02, .0864, .2376) * vag);
+        vec3 f = sken(k.xy / k.w - N.xy * vec2(.25, .1) * (1. - d)) * ut * 1.15 + vec3(.1, .025, .002) * d;
+        gl_FragColor = vec4(f + .25 * pow(1. - d, 4.) * vec3(1., .6, .3) * styrka, 1.);` + SLUT + `}`,
+    }),
+    Tryck: m => new THREE.MeshStandardMaterial({ color: 0x050302, roughness: .6, envMapIntensity: .3, map: m.material.map, transparent: true, side: THREE.DoubleSide }),
+    Kork_Svart: () => new THREE.MeshPhysicalMaterial({ color: 0x020202, roughness: .09, clearcoat: .4, side: THREE.DoubleSide }),
+    Krage: () => new THREE.MeshStandardMaterial({ color: 0x282830, roughness: .25, metalness: 1, side: THREE.DoubleSide }),
   };
-  const ytor = [];
-  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
-    const u = (i + .5) / NU * T, w = (j + .5) / NV * T;
-    const n = vrid(Math.cos(w) * Math.cos(u), Math.cos(w) * Math.sin(u), Math.sin(w));
-    if (n[2] < -.1) continue;
-    const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
-    ytor.push({ q, n, z: q[0][2] + q[2][2] });
-  }
-  ytor.sort((a, b) => a.z - b.z);
-  for (const { q, n } of ytor) {
-    const d = Math.max(0, n[0] * ljus[0] + n[1] * ljus[1] + n[2] * ljus[2]), f = 34 + 165 * d + 45 * d ** 14;
-    g.beginPath();
-    q.forEach(p => g.lineTo(W / 2 + p[0] * R, H / 2 - p[1] * R));
-    g.closePath();
-    g.fillStyle = g.strokeStyle = `rgb(${f},${f * .985},${f * .95})`;
-    g.fill(); g.stroke();
-  }
-}
-c.onpointerdown = e => c.setPointerCapture(e.pointerId);
-c.onpointermove = e => {
-  if (!e.buttons) return;
-  yaw += e.movementX * .01; pitch += e.movementY * .01;
+  flaska.traverse(m => { const nytt = m.isMesh && material[m.material.name]; if (nytt) m.material = nytt(m); });
+  // Trycket ritas ovanpå glaset framifrån. Bakifrån visas i stället en kopia som syns genom glaset.
+  const tryck = flaska.getObjectByName("Tryck"), tryckBak = tryck.clone();
+  tryck.material.map.anisotropy = 8;
+  tryckBak.material = new THREE.MeshBasicMaterial({ color: 0x050302, map: tryck.material.map, alphaTest: .4, side: THREE.DoubleSide });
+  tryck.parent.add(tryckBak);
+
+  let vrid = -.25, lut = .06, bokad = 0;
+  const rita = () => {
+    bokad = 0;
+    const b = duk.clientWidth, h = duk.clientHeight; if (!b || !h) return;
+    rit.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rit.setSize(b, h, false);
+    const a = reglage.value * Math.PI / 180, bild = b / h, avst = 36 * Math.max(1, .68 / bild), bak = (1 - Math.cos(a)) / 2;
+    kamera.aspect = bild; kamera.position.set(0, 5 + Math.sin(lut) * avst, Math.cos(lut) * avst); kamera.lookAt(0, 5, 0);
+    kamera.updateProjectionMatrix(); kamera.updateMatrixWorld();
+    flaska.rotation.y = vrid; tryck.visible = Math.cos(vrid) > 0; tryckBak.visible = !tryck.visible;
+    const m = new THREE.Vector3(Math.sin(a) * 5, 5.4, -17).project(kamera), hor = new THREE.Vector3(0, 0, -18).project(kamera);
+    gemensamt.mitt.value.set(m.x, m.y); gemensamt.bild.value = bild; gemensamt.horisont.value = hor.y;
+    gemensamt.styrka.value = .22 + .95 * bak * bak; gemensamt.ljus.value.set(Math.sin(a), Math.cos(a));
+    sol.position.set(Math.sin(a) * 10, 8, Math.cos(a) * 10); scen.environmentRotation.y = a;
+    rit.render(scen, kamera);
+    const g = Math.abs(reglage.value);
+    reglage.setAttribute("aria-valuetext", g < 45 ? T.fram : g > 135 ? T.bak : reglage.value < 0 ? T.v : T.h);
+  };
+  const boka = () => { bokad ||= requestAnimationFrame(rita); };
+  const flytta = (x, y) => { vrid += x; lut = Math.min(.6, Math.max(.02, lut + y)); boka(); };
+  duk.onpointerdown = e => duk.setPointerCapture(e.pointerId);
+  duk.onpointermove = e => { if (e.buttons) flytta(e.movementX * .01, e.movementY * .005); };
+  duk.onkeydown = e => {
+    const s = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key];
+    if (s) { e.preventDefault(); flytta(...s); }
+  };
+  reglage.oninput = boka;
+  addEventListener("resize", boka);
   rita();
-};
-reglage.oninput = rita;
-addEventListener("resize", rita);
-rita();
+  besked.remove();
+}
+starta().catch(e => { console.error(e); besked.textContent = T.fel; });
 </script>
 </body>
 </html>
