@@ -319,14 +319,42 @@ const INNEHALL = {
     {
       titel: "Spår",
       fil: "bilder/spar-glasogon.jpg",
+      typ: "Skolprojekt i grupp",
+      ar: "2026",
+      text: "Produktbild till en kampanj för det påhittade modemärket Spår. Glasögonen, förpackningarna och algerna är mina. Resten är skapat av min gruppkamrat Robin.",
+      skills: ["Modellering", "Texturering", "Blender", "Substance 3D Painter"],
+      fordjupning: {
+        uppgift: [
+          "Ta fram en produktkollektion till modemärket Spår",
+          "Visa produkterna på en kampanjsida, med både översikt och detaljer",
+          "Ha med minst en förpackning, och loggan synlig på produkterna",
+          "Göra bilder som ser ut som riktiga fotografier",
+        ],
+        steg: [
+          { titel: "Glasögonen", program: "Blender, Substance 3D Painter", text: "Jag modellerade glasögonen i Blender och texturerade dem i Substance 3D Painter. Samma glasögon finns i min film Solglasögon i regn." },
+          { titel: "Förpackningarna", text: "Förpackningarna är också mina. De bär märkets logga, så att produkt och varumärke hör ihop." },
+          { titel: "Algerna", text: "Jag gjorde algerna som ligger bredvid produkterna. De knyter an till märkets tankar om natur och hållbarhet." },
+          { titel: "Samarbetet", text: "Vi delade upp arbetet i gruppen. Robin skapade resten av det som syns i bilden." },
+        ],
+      },
+    },
+    {
+      titel: "Fin och smutsig",
+      fil: "filmer/spar-breakdown.mp4",
+      omslag: "bilder/spar-breakdown.jpg",
       typ: "Skolprojekt",
       ar: "2026",
-      text: "Produktbild med glasögon, fodral och förpackning.",
-      skills: ["Texturering", "Ljussättning", "Rendering"],
-      breakdown: {
-        text: "Materialen på nära håll: fodralet, glasögonen och en hjälm.",
-        fil: "filmer/spar-breakdown.mp4",
-        omslag: "bilder/spar-breakdown.jpg",
+      text: "En övning i texturering. Tre föremål, ett fodral, ett par glasögon och en hjälm, i varsin fin och smutsig version. Materialen till hjälmen och glasögonen började som foton av min soffa.",
+      skills: ["Texturering", "Substance 3D Sampler", "Substance 3D Painter"],
+      fordjupning: {
+        uppgift: [
+          "Texturera tre föremål i Substance 3D Painter",
+          "Göra en fin och en smutsig version av varje",
+        ],
+        steg: [
+          { titel: "Egna material", program: "Foto, Substance 3D Sampler", text: "Till hjälmen och solglasögonen fotade jag tyget på min egen soffa. Fotona gjorde jag om till material i Substance 3D Sampler, där jag justerade dem tills de passade föremålen." },
+          { titel: "Fint och smutsigt", program: "Substance 3D Painter", text: "I Substance 3D Painter lade jag materialen på modellerna och gjorde de två versionerna. Filmen visar dem i olika ljus, så att skillnaden i ytan syns." },
+        ],
       },
     },
     {
@@ -399,6 +427,7 @@ const INNEHALL = {
         { namn: "Unreal Engine", text: "" },
         { namn: "Substance 3D Painter", text: "" },
         { namn: "Substance 3D Designer", text: "" },
+        { namn: "Substance 3D Sampler", text: "" },
         { namn: "Substance 3D Stager", text: "" },
         { namn: "Photoshop", text: "" },
         { namn: "After Effects", text: "" },

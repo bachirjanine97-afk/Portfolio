@@ -133,7 +133,32 @@ const ENGELSKA = {
     "Holiday Coffee": { text: "Product film for a holiday edition coffee tin." },
     "Kastblad": { titel: "Throwing Blade", text: "A throwing blade slams into a stone surface." },
     "Makrolupp": { titel: "Macro Loupe", text: "Exploded view of a macro loupe for a phone camera.", breakdown: "The film takes the loupe apart and shows how the parts fit together." },
-    "Spår": { titel: "Traces", typ: "School project", text: "Product image with glasses, case and packaging.", breakdown: "The materials up close: the case, the glasses and a helmet." },
+    "Spår": { titel: "Traces", typ: "School group project", text: "Product image for a campaign for the fictional fashion brand Spår. The glasses, the packaging and the algae are mine. The rest was created by my teammate Robin.",
+      fordjupning: {
+        uppgift: [
+          "Create a product collection for the fashion brand Spår",
+          "Present the products on a campaign page, both as an overview and in detail",
+          "Include at least one package, with the logo visible on the products",
+          "Make images that look like real photographs",
+        ],
+        steg: [
+          { titel: "The glasses", program: "Blender, Substance 3D Painter", text: "I modelled the glasses in Blender and textured them in Substance 3D Painter. The same glasses appear in my film Sunglasses in the Rain." },
+          { titel: "The packaging", text: "The packaging is also mine. It carries the brand's logo, so the product and the brand belong together." },
+          { titel: "The algae", text: "I made the algae lying next to the products. They tie in with the brand's ideas about nature and sustainability." },
+          { titel: "The teamwork", text: "We divided the work within the group. Robin created the rest of what you see in the image." },
+        ],
+      } },
+    "Fin och smutsig": { titel: "Clean and Dirty", typ: "School project", text: "A texturing exercise. Three objects, a case, a pair of glasses and a helmet, each in a clean and a dirty version. The materials for the helmet and the glasses started as photos of my sofa.",
+      fordjupning: {
+        uppgift: [
+          "Texture three objects in Substance 3D Painter",
+          "Make a clean and a dirty version of each",
+        ],
+        steg: [
+          { titel: "My own materials", program: "Photos, Substance 3D Sampler", text: "For the helmet and the sunglasses, I photographed the fabric on my own sofa. I turned the photos into materials in Substance 3D Sampler and adjusted them until they suited the objects." },
+          { titel: "Clean and dirty", program: "Substance 3D Painter", text: "In Substance 3D Painter, I applied the materials to the models and made the two versions. The film shows them in different light, so the difference in the surface is visible." },
+        ],
+      } },
     "Borrmaskin": { titel: "Power Drill", typ: "School project", text: "A power drill modelled in CAD.", breakdown: "The drill from every angle, and the steps from CAD model to finished image." },
   },
 
