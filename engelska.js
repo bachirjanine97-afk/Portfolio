@@ -159,7 +159,21 @@ const ENGELSKA = {
           { titel: "Clean and dirty", program: "Substance 3D Painter", text: "In Substance 3D Painter, I applied the materials to the models and made the two versions. The film shows them in different light, so the difference in the surface is visible." },
         ],
       } },
-    "Borrmaskin": { titel: "Power Drill", typ: "School project", text: "A power drill modelled in CAD.", breakdown: "The drill from every angle, and the steps from CAD model to finished image." },
+    "Borrmaskin": { titel: "Power Drill", typ: "School project", text: "A power drill modelled entirely in Fusion 360, a program that was new to me when I started.",
+      fordjupning: {
+        uppgift: [
+          "Model a power drill in CAD",
+          "Work from reference images, collected in PureRef",
+          "Make the model realistic, with every detail and rounded edge",
+          "Set up simple materials in Blender",
+        ],
+        steg: [
+          { titel: "A new program", program: "Fusion 360", text: "I had never used Fusion 360 before, so the start was difficult. With help from my teacher and tutorials on YouTube, I quickly got into the workflow." },
+          { titel: "The model", program: "Fusion 360", text: "The whole drill is modelled in CAD from reference images. The rounded edges catch the light, which makes it look like a real manufactured product." },
+          { titel: "The materials", program: "Blender", text: "In Blender, I gave the parts colour, gloss and a metallic feel, so you can tell what each part is made of." },
+        ],
+      },
+      breakdown: "The drill from every angle, and the steps from CAD model to finished image." },
   },
 
   /* ---------- TESTER ---------- */

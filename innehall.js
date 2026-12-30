@@ -362,8 +362,21 @@ const INNEHALL = {
       fil: "bilder/cad-verktyg.jpg",
       typ: "Skolprojekt",
       ar: "2026",
-      text: "Borrmaskin modellerad i CAD.",
-      skills: ["Modellering", "Rendering"],
+      text: "Borrmaskin helt modellerad i Fusion 360, ett program som var nytt för mig när jag började.",
+      skills: ["Modellering", "Rendering", "Fusion 360", "Blender"],
+      fordjupning: {
+        uppgift: [
+          "Modellera en borrmaskin i CAD",
+          "Arbeta efter referensbilder, samlade i PureRef",
+          "Göra modellen realistisk, med alla detaljer och rundade kanter",
+          "Sätta enkla material i Blender",
+        ],
+        steg: [
+          { titel: "Ett nytt program", program: "Fusion 360", text: "Jag hade aldrig använt Fusion 360 förut, så början var svår. Med hjälp av min lärare och guider på YouTube kom jag snabbt in i arbetssättet." },
+          { titel: "Modellen", program: "Fusion 360", text: "Hela borrmaskinen är modellerad i CAD efter referensbilder. De rundade kanterna fångar ljuset, och det gör att den ser tillverkad ut på riktigt." },
+          { titel: "Materialen", program: "Blender", text: "I Blender gav jag delarna färg, blankhet och metallkänsla, så att det syns vad varje del är gjord av." },
+        ],
+      },
       breakdown: {
         text: "Borrmaskinen från alla håll, och stegen från CAD-modell till färdig bild.",
         fil: "filmer/borrmaskin-rotation.mp4",
