@@ -34,7 +34,20 @@ const ENGELSKA = {
 
   /* ---------- PORTFOLIO ---------- */
   verk: {
-    "Amara Odores": { typ: "Client work", text: "Launch film for the perfume Midnight Oud. I built the bottle from scratch and did the materials, lighting, animation and rendering." },
+    "Amara Odores": { typ: "Client work", text: "Launch film for the perfume Midnight Oud. I built the bottle from scratch and did the materials, lighting, animation and rendering.",
+      fordjupning: {
+        uppgift: [
+          "Make a film for the launch of the client's new perfume",
+          "Recreate the bottle in 3D from the client's reference images",
+          "Use the client's own artwork on the label",
+        ],
+        steg: [
+          { titel: "The bottle", program: "Blender", text: "The client sent reference images of the bottle. I used them to model the bottle and cap from scratch." },
+          { titel: "Glass and label", program: "Blender", text: "The glass material is my own. The client supplied the label artwork as PNG images, which I applied to the model." },
+          { titel: "The setting", program: "Blender", text: "Everything around the bottle is also modelled in Blender, including the fruit, the cinnamon sticks and the branches." },
+          { titel: "The sand", program: "Blender, Geometry Nodes", text: "The golden sand sweeping past the bottle is a simulation I built with Geometry Nodes." },
+        ],
+      } },
     "Rullskridsko": { titel: "Roller Skate", typ: "School project", text: "From CAD and sculpting to finished model. The shoe is inspired by Adidas. A school project with no connection to the brand." },
     "After Midnight": { text: "Commercial for a fictional coffee brand.", breakdown: "The scene is built piece by piece, from an empty grid to the finished set." },
     "Latitude Arktis": { typ: "Personal project", text: "Commercial for a drink with ice and pomegranate." },

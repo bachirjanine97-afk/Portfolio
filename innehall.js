@@ -93,6 +93,19 @@ const INNEHALL = {
       ar: "2026",
       text: "Lanseringsfilm för parfymen Midnight Oud. Jag byggde flaskan från grunden och gjorde material, ljus, animation och rendering.",
       skills: ["Modellering", "Texturering", "Ljussättning", "Animation", "Rendering", "Blender"],
+      fordjupning: {
+        uppgift: [
+          "Göra en film inför lanseringen av kundens nya parfym",
+          "Återskapa flaskan i 3D efter kundens referensbilder",
+          "Använda kundens egen grafik på etiketten",
+        ],
+        steg: [
+          { titel: "Flaskan", program: "Blender", text: "Kunden skickade referensbilder på flaskan. Utifrån dem modellerade jag flaska och kork från grunden." },
+          { titel: "Glas och etikett", program: "Blender", text: "Glasmaterialet är mitt eget. Etikettens grafik fick jag som PNG-bilder av kunden, och den lade jag på modellen." },
+          { titel: "Miljön", program: "Blender", text: "Allt runt flaskan är också modellerat i Blender, till exempel frukterna, kanelstängerna och grenarna." },
+          { titel: "Sanden", program: "Blender, Geometry Nodes", text: "Den gyllene sanden som sveper förbi flaskan är en simulering som jag byggde med Geometry Nodes." },
+        ],
+      },
     },
     {
       titel: "Rullskridsko",
