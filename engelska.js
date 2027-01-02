@@ -94,6 +94,7 @@ const ENGELSKA = {
           { titel: "The motion", program: "Blender, Rigid Body", text: "The animation is based on a Rigid Body physics simulation. The objects fall, collide and bounce as they would in real life." },
         ],
       } },
+    "Mjölner flyger": { titel: "Mjölnir in Flight", typ: "Fan art", text: "Thor's hammer flies low over a stormy landscape and slams into the ground. Lightning strikes the handle, and the cracks in the ground turn from blue to glowing orange." },
     "Tors hammare": { titel: "Thor's Hammer", typ: "School project, fan art", text: "The hammer Mjölnir in a storm of lightning and rain. A school project in digital texturing, where the goal was a model with accurate proportions, custom textures and smart UV mapping.",
       fordjupning: {
         uppgift: [

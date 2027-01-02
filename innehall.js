@@ -182,6 +182,15 @@ const INNEHALL = {
       },
     },
     {
+      titel: "Mjölner flyger",
+      fil: "filmer/mjolner-flyger.mp4",
+      omslag: "bilder/mjolner-flyger.jpg",
+      typ: "Fan art",
+      ar: "2026",
+      text: "Tors hammare flyger lågt över ett stormigt landskap och slår ner i marken. Blixtarna träffar skaftet och sprickorna i marken går från blått till glödande orange.",
+      skills: ["Animation", "Ljussättning", "Rendering"],
+    },
+    {
       titel: "Tors hammare",
       fil: "filmer/hammare.mp4",
       omslag: "bilder/hammare.jpg",
