@@ -166,6 +166,18 @@ h1 { font: 400 clamp(4rem, 10.5vw, 9.5rem)/.86 var(--punk); }
 .scen { height: max(420px, calc(100vh - 340px)); display: grid; place-items: center; background: #18181b; border: 3px solid var(--papper); }
 .scen iframe, .egen { width: 100%; height: 100%; border: 0; display: block; }
 .egen { height: calc(100vh - 160px); }
+/* Egen helskärm på mobil. iPhone saknar webbläsarens helskärm för annat än film. */
+.scenrad { display: none; }
+.scen.hel { position: fixed; inset: 0; z-index: 50; height: 100vh; height: 100dvh; grid-template: 48px minmax(0, 1fr) / minmax(0, 1fr); border: 0; background: var(--svart); }
+.scen.hel .scenrad { display: flex; width: 100%; height: 100%; align-items: center; justify-content: space-between; padding-left: 16px; font-weight: 700; }
+.scen.hel .scenrad button { min-width: 48px; height: 48px; padding: 0 16px; font-weight: 700; }
+html:has(.scen.hel) { overflow: hidden; }
+@media (orientation: landscape) {
+  .scen.hel { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 48px; }
+  .scen.hel .scenrad { order: 2; align-items: start; padding: 0; }
+  .scen.hel .scenrad span { display: none; }
+  .scen.hel .scenrad button { padding: 0; }
+}
 
 /* Projektsida */
 .projekt { padding-top: 24px; }
@@ -509,8 +521,13 @@ function visaTester() {
   const lista = el("div", { class: "testlista", role: "group", "aria-label": t("Välj test") });
   const text = el("p"), verktyg = el("div", { class: "verktyg" }), scen = el("div", { class: "scen" });
   const arWebb = x => /(\.html?|\/)([?#].*)?$/i.test(x.fil);
+  const mobil = matchMedia("(pointer: coarse)").matches, adress = x => x.fil + (EN && !/[?#]/.test(x.fil) ? "?lang=en" : "");
+  const stang = () => { scen.classList.remove("hel"); if (document.fullscreenElement) document.exitFullscreen(); };
+  const helskarm = () => { if (mobil || !scen.requestFullscreen) scen.classList.add("hel"); scen.requestFullscreen?.().catch(() => {}); };
+  scen.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) scen.classList.remove("hel"); });
   const kor = x => {
-    scen.replaceChildren(el("iframe", { src: x.fil + (EN && !/[?#]/.test(x.fil) ? "?lang=en" : ""), title: x.titel, allow: "autoplay; fullscreen; gamepad; xr-spatial-tracking" }));
+    if (mobil && x.helskarm) helskarm();
+    scen.replaceChildren(el("div", { class: "scenrad" }, el("span", {}, x.titel), el("button", { onclick: stang, "aria-label": t("Stäng") }, "✕")), el("iframe", { src: adress(x), title: x.titel, allow: "autoplay; fullscreen; gamepad; xr-spatial-tracking" }));
     verktyg.hidden = false;
   };
   function valj(x, starta) {
@@ -519,8 +536,8 @@ function visaTester() {
     verktyg.hidden = true;
     verktyg.replaceChildren(
       el("button", { onclick: () => kor(x) }, t("Starta om")),
-      el("button", { onclick: () => scen.requestFullscreen?.() }, t("Helskärm")),
-      el("a", { href: x.fil, target: "_blank", rel: "noopener" }, t("Öppna i ny flik")));
+      el("button", { onclick: helskarm }, t("Helskärm")),
+      el("a", { href: adress(x), target: "_blank", rel: "noopener" }, t("Öppna i ny flik")));
     if (!arWebb(x)) scen.replaceChildren(el("a", { class: "knapp", href: x.fil, download: true }, t("Ladda ner {s}", { s: x.titel })));
     else if (starta) kor(x);
     else scen.replaceChildren(el("button", { class: "knapp", onclick: () => kor(x) }, t("Kör {s}", { s: x.titel })));

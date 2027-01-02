@@ -220,7 +220,7 @@ const ENGELSKA = {
     "Uppgiften": "The brief", "Så löste jag den": "How I solved it",
     "Så gjordes den": "Breakdown", "Föregående": "Previous", "Nästa": "Next", "Öppna bilden i full storlek": "Open the image full size",
     "Mitt CV (PDF)": "My CV (PDF)", "Kopiera adressen": "Copy address", "Kopierad": "Copied", "Markera adressen och kopiera": "Select the address and copy",
-    "Välj test": "Choose a test", "Starta om": "Restart", "Helskärm": "Full screen", "Öppna i ny flik": "Open in new tab", "Ladda ner {s}": "Download {s}", "Kör {s}": "Run {s}",
+    "Välj test": "Choose a test", "Starta om": "Restart", "Helskärm": "Full screen", "Stäng": "Close", "Öppna i ny flik": "Open in new tab", "Ladda ner {s}": "Download {s}", "Kör {s}": "Run {s}",
     "Hoppa till innehållet": "Skip to content", "Huvudmeny": "Main menu", "Genvägar": "Shortcuts",
     "Utan titel": "Untitled", "Hittar inte filen {s}": "Cannot find the file {s}",
   },

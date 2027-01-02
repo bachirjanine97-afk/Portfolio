@@ -421,6 +421,7 @@ const INNEHALL = {
     {
       titel: "Game-test",
       fil: "tester/game-test.html",
+      helskarm: true,   // öppnas i helskärm direkt på mobil
       text: "Ett punkigt fightingspel i 90-talsstil. Fem musiker slåss om scenen och bara en får spela extranumret. Börja med Trial om du vill lära dig knapparna.",
     },
   ],
