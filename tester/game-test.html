@@ -74,16 +74,18 @@
 
   /* Pekskärm */
   #pek { display: none; }
-  .touch #pek { display: flex; flex: 1; width: 100%; max-height: 300px; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; touch-action: none; }
+  .touch #pek { display: flex; flex: 1; width: 100%; max-height: 340px; -webkit-touch-callout: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; touch-action: none; }
   .touch { justify-content: flex-start; }
-  #spak { position: relative; width: 132px; height: 132px; flex: none; border-radius: 50%; background: #232329; border: 2px solid #5b5b66; touch-action: none; }
+  #spakyta { flex: 1; align-self: stretch; display: flex; align-items: center; touch-action: none; } /* hela vänstra sidan styr spaken */
+  #spak { position: relative; pointer-events: none; width: 132px; height: 132px; flex: none; border-radius: 50%; background: #232329; border: 2px solid #5b5b66; touch-action: none; }
   #spak::before { content: "▲"; position: absolute; inset: 6px 0 auto; text-align: center; font-size: 14px; }
-  #spak::after { content: "◀ ▶"; position: absolute; inset: 54px 9px auto; text-align-last: justify; font-size: 14px; }
-  #spak i { position: absolute; left: 41px; top: 41px; width: 46px; height: 46px; border-radius: 50%; background: var(--papper); }
+  #spak::after { content: "◀ ▶"; position: absolute; inset: calc(50% - 10px) 9px auto; text-align-last: justify; font-size: 14px; }
+  #spak i { position: absolute; left: calc(50% - 23px); top: calc(50% - 23px); width: 46px; height: 46px; border-radius: 50%; background: var(--papper); }
   #slag { display: grid; grid-template-columns: repeat(2, minmax(64px, 84px)); gap: 7px; touch-action: none; }
   #slag button { height: 50px; border-radius: 10px; background: #2b2b33; border: 2px solid var(--papper); font: 700 13px/1.1 "Familjen Grotesk", sans-serif; touch-action: none; }
   #slag button.nere { background: var(--rosa); color: var(--svart); }
-  #slag button:last-child { grid-column: 1/-1; height: 42px; border-color: var(--gul); }
+  #slag button:nth-child(5) { border-color: var(--gul); } #slag button:nth-child(6) { border-color: var(--rosa); color: #ff9cc4; } #slag button:nth-child(6).nere { color: var(--svart); }
+  .tips { display: none; } .touch .tips { display: block; color: var(--gul); font-size: 14px; }
   /* Stående mobil: instruktion och småknappar ligger under bilden */
   @media (max-aspect-ratio: 13/10) {
     .touch #ram { aspect-ratio: auto; }
@@ -99,11 +101,20 @@
     .touch #ikoner button { height: 36px; }
     .touch #lektion:not([hidden]) ~ #ikoner { position: absolute; top: 0; right: 0; }
     .touch #pek { min-height: 136px; padding: 2px 12px; }
-    .touch #slag { gap: 6px; } .touch #slag button { height: 40px; } .touch #slag button:last-child { height: 34px; }
+    .touch #slag { gap: 6px; } .touch #slag button { height: 40px; }
+  }
+  /* Hög stående skärm: närmare kamera och stora knappar */
+  @media (max-aspect-ratio: 7/10) {
+    .touch #duk { aspect-ratio: 4/3; object-fit: cover; }
+    .touch #pek { padding: 8px 12px; }
+    .touch #spak { width: 146px; height: 146px; }
+    .touch #slag { grid-template-columns: repeat(2, minmax(64px, 92px)); gap: 8px; } .touch #slag button { height: 62px; font-size: 14px; }
+    .tips { margin-top: 4px; }
   }
   @media (min-aspect-ratio: 13/10) {
     .touch #pek { position: absolute; inset: auto 0 8px; max-height: none; align-items: flex-end; pointer-events: none; }
-    .touch #pek > * { pointer-events: auto; opacity: .82; }
+    .touch #pek > * { pointer-events: auto; opacity: .72; } .touch #spakyta { flex: 0 0 38%; align-self: auto; height: 190px; align-items: flex-end; }
+    .touch .tips { display: none; }
     .touch #ikoner { right: 50%; transform: translateX(50%); }
   }
 </style>
@@ -120,7 +131,7 @@
   <div id="rop" role="status"></div>
   <div id="ikoner"><button id="hoppa" hidden></button><button id="ljudknapp"></button><button id="pausknapp" hidden></button></div>
 </div>
-<div id="pek"><div id="spak"><i></i></div><div id="slag"></div></div>
+<div id="pek"><div id="spakyta"><div id="spak"><i></i></div></div><div id="slag"></div></div>
 <div id="meny"></div>
 <script>
 "use strict";
@@ -134,7 +145,7 @@ const T = EN ? {
   kvar: (n, m) => `Opponent ${n} of ${m} beaten. The next one hits harder.`, prova: "Get up and go again, or rehearse in Trial.",
   mastare: "Headliner!", mastareT: n => `${n} cleared the stage. The encore is yours.`, paus: "Paused", fortsatt: "Continue", ljudPa: "Sound: on", ljudAv: "Sound: off", pausa: "Pause", hoppa: "Skip",
   klart: "Rehearsal over!", klartT: "You know every move. Time to go on.", bra: "Loud!", bild: "Fighting game. Use the keyboard, a gamepad or the on-screen buttons.",
-  knapp: { hp: "High punch", lp: "Low punch", hk: "High kick", lk: "Low kick", bl: "Block" }, kort: { hp: "Punch ▲", lp: "Punch ▼", hk: "Kick ▲", lk: "Kick ▼", bl: "Block" },
+  knapp: { hp: "High punch", lp: "Low punch", hk: "High kick", lk: "Low kick", bl: "Block", sp: "Special" }, kort: { hp: "Punch ▲", lp: "Punch ▼", hk: "Kick ▲", lk: "Kick ▼", bl: "Block", sp: "Special" }, tips: "Turn your phone sideways for a bigger picture.",
   ga: "Walk", hoppaR: "Jump", ducka: "Duck", eller: "then", plus: "+",
 } : {
   ingress: "Fem musiker, en scen, ett extranummer. Den som står kvar sist får spela det.",
@@ -144,7 +155,7 @@ const T = EN ? {
   kvar: (n, m) => `Motståndare ${n} av ${m} klarad. Nästa slår hårdare.`, prova: "Res dig och kör igen, eller repa i Trial.",
   mastare: "Huvudakt!", mastareT: n => `${n} rensade scenen. Extranumret är ditt.`, paus: "Paus", fortsatt: "Fortsätt", ljudPa: "Ljud: på", ljudAv: "Ljud: av", pausa: "Paus", hoppa: "Hoppa över",
   klart: "Färdigrepat!", klartT: "Du kan alla knappar. Dags att gå på.", bra: "Grymt!", bild: "Fightingspel. Styr med tangentbord, handkontroll eller knapparna på skärmen.",
-  knapp: { hp: "Högt slag", lp: "Lågt slag", hk: "Hög spark", lk: "Låg spark", bl: "Blockera" }, kort: { hp: "Slag ▲", lp: "Slag ▼", hk: "Spark ▲", lk: "Spark ▼", bl: "Blockera" },
+  knapp: { hp: "Högt slag", lp: "Lågt slag", hk: "Hög spark", lk: "Låg spark", bl: "Blockera", sp: "Special" }, kort: { hp: "Slag ▲", lp: "Slag ▼", hk: "Spark ▲", lk: "Spark ▼", bl: "Blockera", sp: "Special" }, tips: "Vrid mobilen åt sidan för större bild.",
   ga: "Gå", hoppaR: "Hoppa", ducka: "Ducka", eller: "sedan", plus: "+",
 };
 const $ = s => document.querySelector(s);
@@ -452,13 +463,15 @@ const SLAG = {
 const nyFig = (p, x, dir) => ({ p, x, y: 0, vx: 0, vy: 0, dir, st: "fri", t: 0, slag: null, nr: 0, traffat: false, huk: false, ork: 100, vinster: 0, q: { ...POS.idle }, lit: duk(SB, SH, true), logg: [], gang: 0, kombo: 0, senast: -99, ai: { t: 40, gor: "vanta" }, min: "" });
 const S = { lage: "meny", a: null, b: null, skott: [], fx: [], kam: 120, frys: 0, skaka: 0, paus: false, bana: "klubb", flackar: [], klocka: 0, tid: 60, ram: 0, niva: 0, rond: 1, lektion: 0 };
 const LUGN = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SMAL = matchMedia("(max-aspect-ratio: 7/10)"); // stående mobil: bilden beskärs i sidled, så kameran får gå längre ut
 let lyssnare = () => {};
 
 function borja(f, namn) { f.st = "slag"; f.slag = SLAG[namn]; f.slagnamn = namn; f.t = 0; f.nr++; f.traffat = false; f.huk = !!f.slag.hukad; if (!f.slag.luft) f.vx = 0; LJUD.spela(f.slag.kast ? "kast" : "svisch"); f.hamra = (f.hamra || 0) + 1; if (f === S.a) lyssnare(namn); }
 function valjSlag(f, id, inp) {
   const fram = f.dir > 0 ? inp.r : inp.l, bak = f.dir > 0 ? inp.l : inp.r, L = f.logg, nu = S.ram, slagknapp = id === "hp" || id === "lp";
-  const sist = L[L.length - 1], nast = L[L.length - 2];
-  if (sist && nast && nu - nast.t < 40 && nu - sist.t < 24 && sist.k === "F") {
+  if (id === "sp") return S.skott.some(k => k.av === f) ? "hp" : "kast";
+  const sist = L[L.length - 1], nast = L[L.length - 2], tal = arTouch() ? 1.6 : 1;
+  if (sist && nast && nu - nast.t < 40 * tal && nu - sist.t < 24 * tal && sist.k === "F") {
     if (nast.k === "D" && slagknapp && !S.skott.some(k => k.av === f)) { L.length = 0; return "kast"; }
     if (nast.k === "F" && !slagknapp) { L.length = 0; return "rus"; }
   }
@@ -467,6 +480,7 @@ function valjSlag(f, id, inp) {
   if (bak && id === "lk") return "svep";
   return id;
 }
+const arAttack = i => !!SLAG[i] || i === "sp", svar = () => arTouch() ? Math.max(0, S.niva - 1) : S.niva; // på pekskärm är motståndarna ett steg snällare
 const hojd = f => f.st === "ner" ? 0 : f.y > 0 ? 78 : f.huk ? 62 : 102;
 function effekt(typ, x, y, d = {}) { S.fx.push({ typ, x, y, t: 0, ...d }); }
 function stjarnor(x, y, n, ord) { for (let i = 0; i < n; i++) { const v = Math.random() * 6.28, h = 1 + Math.random() * 2.4; effekt("stjarna", x, y, { vx: Math.cos(v) * h, vy: Math.sin(v) * h, liv: 22 + Math.random() * 12, f: ["#ff3d8b", "#f3f0e9", "#ffd23d"][i % 3] }); } if (ord) effekt("ord", x, y - 14, { ord, liv: 30 }); }
@@ -478,7 +492,7 @@ function traffa(a, b, m, x, y) {
   const mot = Math.sign(a.x - b.x) || -a.dir, skydd = b.block && (!m.lag || b.huk) && b.y === 0;
   S.frys = skydd ? 3 : m.fall ? 8 : 5;
   if (skydd) { b.st = "skydd"; b.t = 0; b.vx = -mot * 2.4; LJUD.spela("block"); effekt("ring", x, y, { liv: 12 }); if (b === S.a) lyssnare("blockat"); return; }
-  const k = S.lage === "trial" ? 0 : a === S.b ? [.75, .9, 1, 1.1][S.niva] : 1;
+  const k = S.lage === "trial" ? 0 : a === S.b ? [.75, .9, 1, 1.1][svar()] * (arTouch() ? .88 : 1) : 1;
   b.ork = Math.max(0, b.ork - m.d * a.p.kraft * k); b.block = false; b.min = "ont";
   b.kombo = S.ram - b.senast < 34 ? b.kombo + 1 : 1; b.senast = S.ram; // tredje träffen i rad knuffar omkull, så att ingen fastnar
   const ned = m.fall || b.ork <= 0 || b.y > 0 || b.kombo > 2;
@@ -491,12 +505,12 @@ function uppdatera(f, o, inp) {
   if (fri && f.y === 0) f.dir = motO;
   // Logga riktningar för specialarna
   for (const id of inp.nya) { const k = id === "d" ? "D" : id === "u" ? "U" : id === "r" || id === "l" ? ((id === "r") === f.dir > 0 ? "F" : "B") : 0; if (k) { f.logg.push({ k, t: S.ram }); if (f.logg.length > 4) f.logg.shift(); } }
-  const attack = inp.nya.find(i => SLAG[i]);
+  const attack = inp.nya.find(arAttack), minne = arTouch() ? 14 : 8;
   if (attack) f.ko = { id: attack, t: S.ram };
   if (fri) {
     f.block = false; f.min = "";
-    if (f.y > 0) { if (f.ko && S.ram - f.ko.t < 8) { borja(f, f.ko.id[1] === "k" ? "lspark" : "lslag"); f.ko = null; } }
-    else if (f.ko && S.ram - f.ko.t < 8) { const n = valjSlag(f, f.ko.id, inp); f.ko = null; borja(f, n); }
+    if (f.y > 0) { if (f.ko && S.ram - f.ko.t < minne) { borja(f, f.ko.id[1] === "k" ? "lspark" : "lslag"); f.ko = null; } }
+    else if (f.ko && S.ram - f.ko.t < minne) { const n = valjSlag(f, f.ko.id, inp); f.ko = null; borja(f, n); }
     else {
       f.huk = !!inp.d; f.block = !!inp.bl; const g = (inp.r ? 1 : 0) - (inp.l ? 1 : 0);
       if (f === S.a && f.huk && f.t > 1) lyssnare("duck");
@@ -535,7 +549,7 @@ function posera(f) { const m = malpose(f), k = f.pose === "gitNer" ? .55 : f.st 
 
 /* ---------- Datorns spelare ---------- */
 function dator(f, o) {
-  const a = f.ai, L = S.niva, inp = { nya: [] }, d = Math.abs(o.x - f.x), F = o.x > f.x ? "r" : "l", B = F === "r" ? "l" : "r", sl = Math.random(), ham = (o.hamra = (o.hamra || 0) * .99) > 3 ? [.12, .35, .42, .45][L] : 0; // den som bara hamrar blir blockerad och kontrad
+  const a = f.ai, L = svar(), inp = { nya: [] }, d = Math.abs(o.x - f.x), F = o.x > f.x ? "r" : "l", B = F === "r" ? "l" : "r", sl = Math.random(), ham = (o.hamra = (o.hamra || 0) * .99) > 3 && !arTouch() ? [.12, .35, .42, .45][L] : 0; // den som bara hamrar blir blockerad och kontrad
   if (o.st === "slag" && a.sett !== o.nr && o.t > 3 && d < 86) { a.sett = o.nr; if (sl < [.25, .42, .58, .7][L] + ham) { a.gor = "block"; a.t = 24; a.huk = !!o.slag.lag; } }
   const k = S.skott.find(k => k.av === o && Math.abs(k.x - f.x) < 62); if (k && a.settK !== k) { a.settK = k; if (sl < [.3, .5, .65, .8][L]) { a.gor = sl < .2 ? "hopp" : "block"; a.huk = false; a.t = 26; } }
   if ((f.st === "ont" || f.st === "res") && f.t === 2 && sl < [.3, .5, .62, .72][L] + ham) { a.gor = "block"; a.huk = false; a.t = 34; }
@@ -574,14 +588,14 @@ const LEK = [
   { m: "rund", k: [["B", "hk"]], sv: ["Rundspark", "Håll bakåt och tryck hög spark. Stark men långsam."], en: ["Roundhouse", "Hold back and press high kick. Strong but slow."] },
   { m: "lspark", k: [["u"], ["hk"]], sv: ["Hoppspark", "Hoppa och tryck på en spark i luften."], en: ["Jump kick", "Jump, then press a kick in the air."] },
   { m: "rus", k: [["F"], ["F"], ["lk"]], sv: ["Rusning", "Tryck framåt två gånger och sedan spark. Spelaren rusar fram mot motståndaren."], en: ["Rush", "Press forward twice, then kick. The player charges at the opponent."] },
-  { m: "kast", k: [["d"], ["F"], ["hp"]], sv: p => ["Special: " + p.sak, "Tryck ner, sedan framåt, sedan slag."], en: p => ["Special: " + p.sak, "Press down, then forward, then punch."] },
+  { m: "kast", k: [["d"], ["F"], ["hp"]], sv: p => ["Special: " + p.sak, "Tryck ner, sedan framåt, sedan slag."], en: p => ["Special: " + p.sak, "Press down, then forward, then punch."], pek: p => ["Special: " + p.sak, EN ? "Press the Special button to throw." : "Tryck på knappen Special för att kasta."] },
 ];
 const arTouch = () => document.body.classList.contains("touch");
 function kbd(id) { const r = id === "F" ? (S.a && S.a.dir < 0 ? "l" : "r") : id === "B" ? (S.a && S.a.dir < 0 ? "r" : "l") : id; return `<kbd data-k="${r}">${arTouch() && T.kort[r] ? T.kort[r] : ETIKETT[r]}</kbd>`; }
 const kombo = k => k.map(g => g.map(kbd).join(T.plus)).join(`<span>${T.eller}</span>`);
 function visaLektion() {
-  const l = LEK[S.lektion], t = l[EN ? "en" : "sv"], [r, tx] = typeof t === "function" ? t(S.a.p) : t; S.lekDir = S.a.dir;
-  $("#lektion h2").textContent = `${S.lektion + 1}/${LEK.length} ${r}`; $("#lektion p").textContent = tx; $("#lektion .tangenter").innerHTML = kombo(l.k); $("#steg i").style.width = S.lektion / LEK.length * 100 + "%";
+  const l = LEK[S.lektion], t = arTouch() && l.pek || l[EN ? "en" : "sv"], [r, tx] = typeof t === "function" ? t(S.a.p) : t; S.lekDir = S.a.dir;
+  $("#lektion h2").textContent = `${S.lektion + 1}/${LEK.length} ${r}`; $("#lektion p").textContent = tx; $("#lektion .tangenter").innerHTML = kombo(arTouch() && l.pek ? [["sp"]] : l.k); $("#steg i").style.width = S.lektion / LEK.length * 100 + "%";
 }
 function klarLektion(hoppa) {
   if (S.lekKlar) return; S.lekKlar = hoppa ? 1 : 60; if (!hoppa) { LJUD.spela("ratt"); ropa(T.bra, 50); } $("#steg i").style.width = (S.lektion + 1) / LEK.length * 100 + "%";
@@ -626,7 +640,7 @@ function steg() {
   else if (S.lage === "fight") {
     ia = { ...nere, nya: tryckt.splice(0) }; ib = dator(b, a); if (++S.klocka % 60 === 0) { S.tid--; $("#tid").textContent = S.tid; }
   } else if (S.lage === "trial") { ib = trialSteg(); if (S.lage === "trial") ia = { ...nere, nya: tryckt.splice(0) }; }
-  else { if (S.lage === "final" && S.lt > 25 && tryckt.some(k => SLAG[k])) S.slaNu = true; tryckt.length = 0; }
+  else { if (S.lage === "final" && S.lt > 25 && tryckt.some(arAttack)) S.slaNu = true; tryckt.length = 0; }
   const fore = a.ork + b.ork * 1000;
   uppdatera(a, b, ia); uppdatera(b, a, ib);
   for (const k of S.skott) {
@@ -638,8 +652,8 @@ function steg() {
   S.skott = S.skott.filter(k => !k.bort);
   // Stå inte i varandra, och håll båda i bild
   if (a.y < 30 && b.y < 30 && Math.abs(a.x - b.x) < 30 && a.st !== "ner" && b.st !== "ner" && S.lage !== "final") { const m = (30 - Math.abs(a.x - b.x)) / 2 * (a.x <= b.x ? 1 : -1); a.x = klam(a.x - m, 24, BANA - 24); b.x = klam(b.x + m, 24, BANA - 24); }
-  const dx = Math.abs(a.x - b.x); if (dx > VB - 50) { const m = (dx - VB + 50) / 2 * Math.sign(b.x - a.x); a.x += m; b.x -= m; }
-  S.kam = lerp(S.kam, klam((a.x + b.x) / 2 - VB / 2, 0, BANA - VB), .12);
+  const nara = arTouch() && SMAL.matches ? 50 : 0, dx = Math.abs(a.x - b.x), langst = VB - 50 - (arTouch() ? nara * 2 || 40 : 0); if (dx > langst) { const m = (dx - langst) / 2 * Math.sign(b.x - a.x); a.x += m; b.x -= m; }
+  S.kam = lerp(S.kam, klam((a.x + b.x) / 2 - VB / 2, -nara, BANA - VB + nara), .12);
   if (fore !== a.ork + b.ork * 1000 && S.lage !== "trial") matare();
   if (S.lage === "fight") {
     if (a.ork <= 0 || b.ork <= 0) slutRond(a.ork <= 0 && b.ork <= 0 ? null : a.ork > 0 ? a : b, T.trott);
@@ -746,7 +760,7 @@ function visaMeny(typ, fran) {
   const byt = [T.byt, () => visaMeny("valj", S.bana === "repa" ? "trial" : "fight")], hem = [T.meny, () => visaMeny("start")];
   if (typ === "start") {
     S.lage = "meny"; S.paus = false; S.bana = "klubb"; S.flackar = []; S.skott = []; S.fx = []; S.kam = 120; S.a = nyFig(FOLK[2], 250, 1); S.b = nyFig(FOLK[3], 390, -1); publikBild(); $("#hud").hidden = $("#lektion").hidden = $("#hoppa").hidden = true; $("#rop").textContent = ""; ropT = 0;
-    inneh = [el("h1", {}, "Game-test"), el("p", {}, T.ingress), val([T.fight, () => visaMeny("valj", "fight")], [T.trial, () => visaMeny("valj", "trial")], [T.kontroller, () => visaMeny("knappar", "start")])];
+    inneh = [el("h1", {}, "Game-test"), el("p", {}, T.ingress), val([T.fight, () => visaMeny("valj", "fight")], [T.trial, () => visaMeny("valj", "trial")], [T.kontroller, () => visaMeny("knappar", "start")]), el("p", { class: "tips" }, T.tips)];
   }
   if (typ === "valj") {
     const lista = el("div", { class: "spelare" }); FOLK.forEach((p, i) => lista.append(el("button", { onclick: () => fran === "trial" ? startaTrial(i) : startaFight(i) }, p.bild ||= portratt(p), el("strong", {}, p.namn), el("small", {}, p.yrke), el("small", {}, p.sak))));
@@ -755,7 +769,7 @@ function visaMeny(typ, fran) {
   if (typ === "knappar") {
     const dl = el("dl"), rad = (k, t) => { const dt = el("dt"); dt.innerHTML = k; dl.append(dt, el("dd", {}, t)); };
     rad(kbd("l") + kbd("r"), T.ga); rad(kbd("u"), T.hoppaR); rad(kbd("d"), T.ducka); for (const k of ["hp", "lp", "hk", "lk", "bl"]) rad(kbd(k), T.knapp[k]);
-    LEK.slice(9).forEach(l => { const t = l[EN ? "en" : "sv"]; rad(kombo(l.k), typeof t === "function" ? "Special" : t[0]); });
+    LEK.slice(9).forEach(l => { const t = l[EN ? "en" : "sv"]; rad(kombo(arTouch() && l.pek ? [["sp"]] : l.k), typeof t === "function" ? "Special" : t[0]); });
     inneh = [el("h2", {}, T.kontroller), dl, val([T.tillbaka, () => visaMeny(fran)])];
   }
   if (typ === "paus") inneh = [el("h2", {}, T.paus), val([T.fortsatt, () => { m.hidden = true; m.replaceChildren(); S.paus = false; $("#pausknapp").hidden = false; slappAllt(); window.focus(); }], [T.kontroller, () => visaMeny("knappar", "paus")], hem)];
@@ -786,11 +800,12 @@ $("#ljudknapp").textContent = T.ljudPa; $("#pausknapp").textContent = T.pausa; $
 $("#ljudknapp").onclick = e => { ljudAvPa(); e.currentTarget.blur(); }; $("#pausknapp").onclick = pausa; $("#hoppa").onclick = e => { klarLektion(true); e.currentTarget.blur(); };
 
 // Pekskärm: spak till vänster, knappar till höger
-const spak = $("#spak"), plupp = $("#spak i");
-function spakAt(e) { const r = spak.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, l = Math.hypot(x, y), a = l > 14 ? [x / l, y / l] : [0, 0]; satt("pek", "l", a[0] < -.4); satt("pek", "r", a[0] > .4); satt("pek", "u", a[1] < -.5); satt("pek", "d", a[1] > .5); plupp.style.transform = `translate(${a[0] * 36}px, ${a[1] * 36}px)`; }
-spak.onpointerdown = e => { spak.setPointerCapture(e.pointerId); spakAt(e); }; spak.onpointermove = e => { if (spak.hasPointerCapture(e.pointerId)) spakAt(e); };
-spak.onpointerup = spak.onpointercancel = () => { for (const k of "lrud") satt("pek", k, false); plupp.style.transform = ""; };
-for (const k of ["hp", "hk", "lp", "lk", "bl"]) { const b = el("button", { type: "button", "aria-label": T.knapp[k] }, T.kort[k]); const av = () => { satt("pek", k, false); b.classList.remove("nere"); }; b.onpointerdown = e => { b.setPointerCapture(e.pointerId); satt("pek", k, true); b.classList.add("nere"); }; b.onpointerup = b.onpointercancel = av; $("#slag").append(b); }
+const spak = $("#spak"), yta = $("#spakyta"), plupp = $("#spak i");
+function spakAt(e) { const r = spak.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, l = Math.hypot(x, y), a = l > 14 ? [x / l, y / l] : [0, 0]; satt("pek", "l", a[0] < -.4); satt("pek", "r", a[0] > .4); satt("pek", "u", a[1] < -.66); satt("pek", "d", a[1] > .58); plupp.style.transform = `translate(${a[0] * 36}px, ${a[1] * 36}px)`; }
+yta.onpointerdown = e => { yta.setPointerCapture(e.pointerId); spakAt(e); }; yta.onpointermove = e => { if (yta.hasPointerCapture(e.pointerId)) spakAt(e); };
+$("#pek").addEventListener("touchstart", e => e.preventDefault(), { passive: false }); // ingen zoom eller textmarkering när man trycker snabbt
+yta.onpointerup = yta.onpointercancel = () => { for (const k of "lrud") satt("pek", k, false); plupp.style.transform = ""; };
+for (const k of ["hp", "hk", "lp", "lk", "bl", "sp"]) { const b = el("button", { type: "button", "aria-label": T.knapp[k] }, T.kort[k]); const av = () => { satt("pek", k, false); b.classList.remove("nere"); }; b.onpointerdown = e => { b.setPointerCapture(e.pointerId); satt("pek", k, true); b.classList.add("nere"); }; b.onpointerup = b.onpointercancel = av; $("#slag").append(b); }
 addEventListener("contextmenu", e => { if (arTouch()) e.preventDefault(); });
 
 // Handkontroll
