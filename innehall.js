@@ -418,6 +418,11 @@ const INNEHALL = {
       fil: "tester/ljustest.html",
       text: "Min parfymflaska Amber Enigma i realtid. Dra för att vrida flaskan och flytta ljuset med reglaget.",
     },
+    {
+      titel: "Game-test",
+      fil: "tester/game-test.html",
+      text: "Ett punkigt fightingspel i 90-talsstil. Fem musiker slåss om scenen och bara en får spela extranumret. Börja med Trial om du vill lära dig knapparna.",
+    },
   ],
 
 

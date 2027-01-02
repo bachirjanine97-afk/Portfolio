@@ -195,6 +195,7 @@ const ENGELSKA = {
   /* ---------- TESTER ---------- */
   tester: {
     "Ljustest": { titel: "Light Test", text: "My perfume bottle Amber Enigma in real time. Drag to rotate the bottle and move the light with the slider." },
+    "Game-test": { titel: "Game-test", text: "A punk fighting game in 1990s style. Five musicians fight for the stage, and only one gets to play the encore. Start with Trial to learn the buttons." },
   },
 
   /* ---------- SKILLS ---------- */
